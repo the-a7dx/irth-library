@@ -4,933 +4,1152 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>مكتبة إرث</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>مكتبة إرث — نظام الاستعارة الرقمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-paper: #f5efe4;
-      --bg-warm: #e6dac4;
-      --glass-bg: rgba(255, 252, 246, 0.62);
-      --glass-strong: rgba(255, 253, 249, 0.88);
-      --glass-border: rgba(255, 255, 255, 0.78);
-      --ink-dark: #2a201b;
-      --ink-muted: #67574e;
-      --accent-leather: #6d4c36;
-      --accent-emerald: #29594a;
-      --accent-amber: #b36629;
-      --shadow-soft: 0 12px 32px rgba(58, 41, 29, 0.08);
+      --bg-grad-1: #1e1610;
+      --bg-grad-2: #2e2016;
+      --bg-grad-3: #3e2b1d;
+      --accent-gold: #e6b873;
+      --accent-amber: #d49448;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --glass-bg: rgba(255, 248, 238, 0.10);
+      --glass-bg-strong: rgba(34, 24, 17, 0.78);
+      --glass-border: rgba(255, 236, 208, 0.28);
+      --glass-highlight: rgba(255, 255, 255, 0.42);
+      --text-main: #fdf8f2;
+      --text-muted: #decbb3;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Tajawal', sans-serif;
     }
 
     body {
-      margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top right, #fbf8f1, var(--bg-paper) 45%, var(--bg-warm) 100%);
-      color: var(--ink-dark);
-      padding: 22px 26px 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(230, 184, 115, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(180, 110, 56, 0.24), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(212, 148, 72, 0.18), transparent 48%),
+        linear-gradient(145deg, var(--bg-grad-1), var(--bg-grad-2) 50%, var(--bg-grad-3));
+      color: var(--text-main);
+      padding: 20px 18px 44px;
       overflow-x: hidden;
     }
 
-    .bg-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(75px);
-      z-index: -1;
-      opacity: 0.45;
-      pointer-events: none;
-    }
-    .orb-1 { width: 340px; height: 340px; background: #d4c09e; top: -60px; right: -60px; }
-    .orb-2 { width: 300px; height: 300px; background: #b4c8b4; bottom: -50px; left: -50px; }
-
     .container {
-      width: 100%;
-      max-width: 980px;
+      max-width: 1120px;
+      margin: 0 auto;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 22px;
-      position: relative;
-      padding-top: 4px;
-    }
-
-    .return-btn-top {
-      position: absolute;
-      left: 0;
-      top: 6px;
+    /* التأثير الزجاجي للأيقونات والبطاقات */
+    .glass-card {
       background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
       border: 1px solid var(--glass-border);
-      color: var(--accent-emerald);
-      padding: 10px 16px;
-      border-radius: 16px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        0 12px 32px rgba(0, 0, 0, 0.28);
+      border-radius: 24px;
+    }
+
+    .glass-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.18s ease, background 0.18s ease;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.07));
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid var(--glass-highlight);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.72),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.22),
+        0 8px 20px rgba(0, 0, 0, 0.25);
+      color: #fff6e8;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
     }
-    .return-btn-top:active { transform: scale(0.96); background: var(--glass-strong); }
 
-    h1 {
-      font-family: 'Amiri', serif;
-      font-size: 3rem;
-      margin: 0;
-      color: var(--ink-dark);
-      line-height: 1.15;
+    .glass-icon::after {
+      content: "";
+      position: absolute;
+      top: -45%;
+      left: -20%;
+      width: 140%;
+      height: 75%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+      transform: rotate(-12deg);
+      pointer-events: none;
     }
 
-    .subtitle {
+    .glass-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    }
+
+    /* الهيدر العلوي */
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff8ee;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 240, 215, 0.45);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.6),
+        0 8px 20px rgba(0, 0, 0, 0.22);
+      color: #fffaf2;
       font-size: 1rem;
-      color: var(--accent-leather);
       font-weight: 700;
-      margin: 2px 0 8px;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .motto {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid var(--glass-border);
-      padding: 6px 18px;
-      border-radius: 99px;
-      font-size: 0.95rem;
-      color: var(--ink-muted);
-      font-weight: 500;
+    .btn-glass:active {
+      transform: scale(0.97);
     }
 
+    .btn-borrow-primary {
+      background: linear-gradient(135deg, rgba(230, 184, 115, 0.42), rgba(190, 125, 52, 0.34));
+      border-color: rgba(255, 224, 175, 0.68);
+    }
+
+    .btn-return-secondary {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.26), rgba(16, 185, 129, 0.16));
+      border-color: rgba(167, 243, 208, 0.48);
+    }
+
+    /* بطاقات الإحصائيات */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .stat-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 22px;
-      padding: 18px 14px;
-      text-align: center;
-      box-shadow: var(--shadow-soft);
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .stat-card:hover, .stat-card:active {
-      transform: translateY(-2px);
-      background: var(--glass-strong);
-      border-color: var(--accent-leather);
-    }
-
-    .stat-number {
-      font-size: 2.35rem;
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 5px;
-    }
-    .stat-total .stat-number { color: var(--accent-leather); }
-    .stat-available .stat-number { color: var(--accent-emerald); }
-    .stat-borrowed .stat-number { color: var(--accent-amber); }
-
-    .stat-label {
-      font-size: 0.96rem;
-      color: var(--ink-muted);
-      font-weight: 700;
-    }
-
-    .section-prompt {
-      text-align: center;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink-dark);
-      margin-bottom: 16px;
-    }
-
-    .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .cat-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 24px 22px;
+      padding: 18px 20px;
       display: flex;
       align-items: center;
-      gap: 18px;
-      cursor: pointer;
-      box-shadow: var(--shadow-soft);
-      transition: all 0.22s ease;
-      text-align: right;
-    }
-
-    .cat-card:hover, .cat-card:active {
-      transform: translateY(-3px);
-      background: var(--glass-strong);
-      border-color: var(--accent-leather);
-    }
-
-    .cat-icon {
-      width: 62px;
-      height: 62px;
-      border-radius: 20px;
-      background: rgba(109, 76, 54, 0.11);
-      color: var(--accent-leather);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .cat-info h3 {
-      margin: 0 0 4px;
-      font-size: 1.32rem;
-      color: var(--ink-dark);
-    }
-
-    .cat-info span {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(42, 32, 27, 0.36);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
-    }
-
-    .modal-overlay.active { display: flex; }
-
-    .modal-card {
-      background: rgba(253, 250, 244, 0.94);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid #fff;
-      border-radius: 28px;
-      width: 100%;
-      max-width: 620px;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 24px 26px;
-      box-shadow: 0 24px 60px rgba(35, 24, 18, 0.22);
-      animation: popUp 0.24s ease;
-    }
-
-    @keyframes popUp {
-      from { opacity: 0; transform: scale(0.96) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .modal-header {
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      border-bottom: 1px solid rgba(109, 76, 54, 0.12);
-      padding-bottom: 12px;
+      gap: 12px;
     }
 
-    .modal-header h2 {
-      margin: 0;
-      font-size: 1.35rem;
-      color: var(--accent-leather);
-    }
-
-    .close-btn {
-      background: rgba(109, 76, 54, 0.1);
-      border: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      font-size: 1.25rem;
-      color: var(--ink-dark);
-      cursor: pointer;
-    }
-
-    .book-preview {
-      display: flex;
-      gap: 16px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(109, 76, 54, 0.14);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 16px;
-      align-items: flex-start;
-    }
-
-    .book-cover {
-      width: 84px;
-      height: 116px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: rgba(109, 76, 54, 0.08);
-      flex-shrink: 0;
-      border: 1px solid rgba(109, 76, 54, 0.15);
-    }
-
-    .book-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .book-badge {
-      display: inline-block;
-      background: rgba(41, 89, 74, 0.12);
-      color: var(--accent-emerald);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 3px 10px;
-      border-radius: 99px;
-      margin-bottom: 6px;
-    }
-
-    .book-preview-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--ink-dark);
-      margin: 0 0 6px;
-    }
-
-    .book-summary {
-      font-size: 0.88rem;
-      line-height: 1.55;
-      color: var(--ink-muted);
-      max-height: 84px;
-      overflow-y: auto;
-      white-space: pre-line;
-    }
-
-    .form-group { margin-bottom: 15px; }
-
-    .form-group label {
+    .stat-info span {
       display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-      font-size: 0.98rem;
-      color: var(--ink-dark);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
     }
 
-    .form-control {
+    .stat-info strong {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    /* شريط البحث والتصفية */
+    .filter-bar {
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
       width: 100%;
-      padding: 12px 15px;
+      padding: 13px 46px 13px 16px;
       border-radius: 16px;
-      border: 1.5px solid rgba(109, 76, 54, 0.22);
-      background: rgba(255, 255, 255, 0.88);
-      font-size: 1.04rem;
-      color: var(--ink-dark);
+      border: 1px solid rgba(255, 236, 208, 0.3);
+      background: rgba(20, 14, 9, 0.38);
+      color: #fff;
+      font-size: 1rem;
       outline: none;
     }
 
-    .form-control:focus {
-      border-color: var(--accent-emerald);
-      background: #fff;
+    .search-box input::placeholder {
+      color: rgba(235, 217, 194, 0.65);
     }
 
-    .numpad {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
+    .search-box svg {
+      position: absolute;
+      right: 15px;
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent-gold);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .categories-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cat-tab {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      margin-top: 10px;
-    }
-
-    .num-btn {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(109, 76, 54, 0.2);
-      border-radius: 14px;
-      padding: 11px 0;
-      font-size: 1.2rem;
+      padding: 9px 15px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 236, 208, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 0.92rem;
       font-weight: 700;
-      color: var(--ink-dark);
       cursor: pointer;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
-      transition: background 0.15s, transform 0.1s;
+      transition: all 0.18s ease;
     }
 
-    .num-btn:active {
-      background: var(--accent-leather);
+    .cat-tab.active {
+      background: linear-gradient(135deg, rgba(230, 184, 115, 0.38), rgba(180, 115, 45, 0.3));
+      border-color: rgba(255, 224, 175, 0.65);
       color: #fff;
-      transform: scale(0.95);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
     }
 
-    .num-btn.del-btn {
-      background: rgba(179, 102, 41, 0.14);
-      color: var(--accent-amber);
-      font-size: 0.96rem;
+    /* شبكة الكتب */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .book-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .book-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .book-id {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--accent-gold);
+    }
+
+    .status-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+
+    .status-available {
+      background: rgba(52, 211, 153, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+    }
+
+    .status-borrowed {
+      background: rgba(251, 113, 133, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.5);
+      color: #fecdd3;
+    }
+
+    .book-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.4;
+      margin-top: 6px;
+    }
+
+    .book-cat {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .book-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .book-actions button {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 240, 215, 0.35);
+      color: #fff;
+      background: linear-gradient(145deg, rgba(230, 184, 115, 0.34), rgba(180, 115, 45, 0.24));
+      backdrop-filter: blur(12px);
+    }
+
+    .book-actions button.return-btn {
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.28), rgba(16, 185, 129, 0.18));
+      border-color: rgba(167, 243, 208, 0.45);
+    }
+
+    /* التذييل وزر الاقتراحات العامة في الأسفل */
+    footer.bottom-bar {
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bottom-note {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .btn-suggestions {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(230, 184, 115, 0.22));
+      border-color: rgba(255, 236, 208, 0.6);
+    }
+
+    /* النوافذ المنبثقة (Modals) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 8, 5, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 236, 208, 0.38);
+      box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.35),
+        0 24px 48px rgba(0, 0, 0, 0.5);
+      border-radius: 26px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-title-wrap h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .close-modal {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 236, 208, 0.3);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .form-group select option {
+      background: #2b1d14;
+      color: #fff;
+    }
+
+    .form-group textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* لوحة الأرقام للهاتف */
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      direction: ltr;
+    }
+
+    .key-btn {
+      padding: 11px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.11);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .key-btn:active {
+      background: rgba(230, 184, 115, 0.35);
     }
 
     .submit-btn {
       width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 18px;
-      background: var(--accent-emerald);
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 224, 175, 0.65);
+      background: linear-gradient(135deg, rgba(230, 184, 115, 0.5), rgba(185, 118, 46, 0.42));
       color: #fff;
-      font-size: 1.14rem;
-      font-weight: 700;
+      font-size: 1.05rem;
+      font-weight: 800;
       cursor: pointer;
       margin-top: 6px;
-      box-shadow: 0 10px 22px rgba(41, 89, 74, 0.25);
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .submit-btn:active { transform: scale(0.98); }
-    .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .borrowed-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .borrowed-item {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(109, 76, 54, 0.14);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
     }
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: var(--accent-emerald);
+      transform: translateX(-50%) translateY(120px);
+      background: rgba(28, 20, 14, 0.92);
+      border: 1px solid rgba(230, 184, 115, 0.6);
+      backdrop-filter: blur(16px);
       color: #fff;
-      padding: 13px 26px;
-      border-radius: 99px;
+      padding: 12px 22px;
+      border-radius: 16px;
       font-weight: 700;
-      font-size: 1.02rem;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
-      transition: transform 0.35s ease;
-      z-index: 200;
-      text-align: center;
-      max-width: 90vw;
+      z-index: 2000;
+      transition: transform 0.28s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 680px) {
-      .categories-grid { grid-template-columns: 1fr; }
-      .numpad { grid-template-columns: repeat(4, 1fr); }
-      .return-btn-top { position: static; margin: 0 auto 12px; }
-      .book-preview { flex-direction: column; align-items: center; text-align: center; }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      header.topbar,
+      footer.bottom-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .brand {
+        justify-content: center;
+      }
+      .top-actions {
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-
   <div class="container">
-    <header>
-      <button class="return-btn-top" onclick="openReturnModal()">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-        إرجاع كتاب مستعار
-      </button>
-      <h1>مكتبة إرث</h1>
-      <div class="subtitle">المعرفة إرث.. والقراءة حياة</div>
-      <div class="motto">خُذ كتاباً يثري جلستك، وأعده ليواصل رحلته مع قارئ آخر</div>
+    <!-- الهيدر العلوي مع زر الاستعارة في الأعلى -->
+    <header class="topbar glass-card">
+      <div class="brand">
+        <div class="glass-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>مكتبة إرث</h1>
+          <p>نظام الاستعارة الرقمي الذكي للمقهى</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn-glass btn-borrow-primary" onclick="openBorrowModal()">
+          <span class="glass-icon" style="width:36px;height:36px;border-radius:12px;">
+            <svg viewBox="0 0 24 24" style="width:19px;height:19px;">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+          </span>
+          <span>استعارة كتاب</span>
+        </button>
+
+        <button type="button" class="btn-glass btn-return-secondary" onclick="openReturnModal()">
+          <span class="glass-icon" style="width:36px;height:36px;border-radius:12px;">
+            <svg viewBox="0 0 24 24" style="width:19px;height:19px;">
+              <polyline points="9 14 4 9 9 4"></polyline>
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+            </svg>
+          </span>
+          <span>إرجاع كتاب مستعار</span>
+        </button>
+      </div>
     </header>
 
-    <div class="stats-grid">
-      <div class="stat-card stat-total" onclick="openStatusModal('all')">
-        <div class="stat-number" id="totalCount">0</div>
-        <div class="stat-label">إجمالي النسخ</div>
+    <!-- بطاقات الإحصائيات -->
+    <section class="stats-grid">
+      <div class="stat-card glass-card">
+        <div class="stat-info">
+          <span>إجمالي الكتب</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="glass-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
       </div>
-      <div class="stat-card stat-available" onclick="openStatusModal('available')">
-        <div class="stat-number" id="availableCount">0</div>
-        <div class="stat-label">المتاحة للاستعارة</div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-info">
+          <span>المتاحة للاستعارة</span>
+          <strong id="availableCount" style="color:#a7f3d0;">0</strong>
+        </div>
+        <div class="glass-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
       </div>
-      <div class="stat-card stat-borrowed" onclick="openStatusModal('borrowed')">
-        <div class="stat-number" id="borrowedCount">0</div>
-        <div class="stat-label">المستعارة حالياً</div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-info">
+          <span>المستعارة حالياً</span>
+          <strong id="borrowedCount" style="color:#fecdd3;">0</strong>
+        </div>
+        <div class="glass-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="section-prompt">اختر القسم للبدء باستعارة كتابك</div>
+    <!-- البحث والأقسام -->
+    <section class="filter-bar glass-card">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="ابحث باسم الكتاب أو رقمه..." oninput="renderBooks()" />
+      </div>
 
-    <div class="categories-grid">
-      <button class="cat-card" onclick="openBorrowModal('كتب دينية')">
-        <div class="cat-icon">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        </div>
-        <div class="cat-info">
-          <h3>كتب دينية</h3>
-          <span id="count-كتب دينية">جاري الحساب...</span>
-        </div>
+      <div class="categories-tabs" id="categoryTabs">
+        <button type="button" class="cat-tab active" data-cat="الكل" onclick="selectCategory('الكل', this)">الكل</button>
+        <button type="button" class="cat-tab" data-cat="الكتب الدينية" onclick="selectCategory('الكتب الدينية', this)">الكتب الدينية</button>
+        <button type="button" class="cat-tab" data-cat="الكتب الثقافية" onclick="selectCategory('الكتب الثقافية', this)">الكتب الثقافية</button>
+        <button type="button" class="cat-tab" data-cat="الروايات" onclick="selectCategory('الروايات', this)">الروايات</button>
+        <button type="button" class="cat-tab" data-cat="القصص" onclick="selectCategory('القصص', this)">القصص</button>
+      </div>
+    </section>
+
+    <!-- قائمة الكتب -->
+    <section class="books-grid" id="booksGrid"></section>
+
+    <!-- الشريط السفلي مع زر الاقتراحات العامة في الأسفل -->
+    <footer class="bottom-bar glass-card">
+      <div class="bottom-note">
+        مكتبة إرث — نتمنى لك قراءة ممتعة ووقتاً هادئاً مع قهوتك
+      </div>
+
+      <button type="button" class="btn-glass btn-suggestions" onclick="openSuggestionModal()">
+        <span class="glass-icon" style="width:38px;height:38px;border-radius:12px;">
+          <svg viewBox="0 0 24 24" style="width:20px;height:20px;">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </span>
+        <span>اقتراحات عامة</span>
       </button>
-
-      <button class="cat-card" onclick="openBorrowModal('كتب ثقافية')">
-        <div class="cat-icon">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        </div>
-        <div class="cat-info">
-          <h3>كتب ثقافية</h3>
-          <span id="count-كتب ثقافية">جاري الحساب...</span>
-        </div>
-      </button>
-
-      <button class="cat-card" onclick="openBorrowModal('روايات')">
-        <div class="cat-icon">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
-        </div>
-        <div class="cat-info">
-          <h3>روايات</h3>
-          <span id="count-روايات">جاري الحساب...</span>
-        </div>
-      </button>
-
-      <button class="cat-card" onclick="openBorrowModal('قصص')">
-        <div class="cat-icon">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <div class="cat-info">
-          <h3>قصص</h3>
-          <span id="count-قصص">جاري الحساب...</span>
-        </div>
-      </button>
-    </div>
+    </footer>
   </div>
 
-  <div class="modal-overlay" id="borrowModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="modalCategoryTitle">استعارة كتاب</h2>
-        <button class="close-btn" onclick="closeModals()">✕</button>
+  <!-- نافذة استعارة كتاب -->
+  <div class="modal-backdrop" id="borrowModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <div class="glass-icon" style="width:44px;height:44px;border-radius:14px;">
+            <svg viewBox="0 0 24 24" style="width:22px;height:22px;">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <h2>استعارة كتاب</h2>
+        </div>
+        <button type="button" class="close-modal" onclick="closeModals()">✕</button>
       </div>
 
-      <form id="borrowForm" onsubmit="submitBorrow(event)">
+      <form onsubmit="submitBorrow(event)">
         <div class="form-group">
-          <label>اختر الكتاب</label>
-          <select class="form-control" id="bookSelect" onchange="syncBookDetails()" required></select>
+          <label for="borrowBookSelect">اختر الكتاب المتاح</label>
+          <select id="borrowBookSelect" required></select>
         </div>
 
-        <div class="book-preview" id="bookPreviewBox">
-          <img id="bookCoverImg" class="book-cover" src="" alt="غلاف الكتاب" onerror="this.style.display='none'" onload="this.style.display='block'" />
-          <div class="book-meta">
-            <div class="book-badge" id="bookCodeBadge">رقم الكتاب: -</div>
-            <h4 class="book-preview-title" id="bookPreviewTitle">-</h4>
-            <div class="book-summary" id="bookSummaryText"></div>
+        <div class="form-group">
+          <label for="borrowerName">الاسم الكامل</label>
+          <input type="text" id="borrowerName" placeholder="اكتب اسمك الكريم" required />
+        </div>
+
+        <div class="form-group">
+          <label for="borrowerPhone">رقم الهاتف</label>
+          <input type="tel" id="borrowerPhone" placeholder="مثال: 9XXXXXXX" required />
+          <div class="keypad-grid">
+            <button type="button" class="key-btn" onclick="appendDigit('borrowerPhone','1')">1</button>
+            <button type="button" class="key-btn" onclick="appendDigit('borrowerPhone','2')">2</button>
+            <button type="button" class="key-btn" onclick="appendDigit('borrowerPhone','3')">3</button>
+            <button type="button" class="key-btn" onclick="appendDigit('borrowerPhone','4')">4</button>
+            <button type="button" class="key-btn" onclick="appendDigit('borrowerPhone','5')">5</button>
+            <button type="button" class="key-btn" onclick="appendDigit('borrowerPhone','6')">6</button>
+            <button type="button" class="key-btn" onclick="appendDigit('borrowerPhone','7')">7</button>
+            <button type="button" class="key-btn" onclick="appendDigit('borrowerPhone','8')">8</button>
+            <button type="button" class="key-btn" onclick="appendDigit('borrowerPhone','9')">9</button>
+            <button type="button" class="key-btn" onclick="clearPhone('borrowerPhone')">مسح</button>
+            <button type="button" class="key-btn" onclick="appendDigit('borrowerPhone','0')">0</button>
+            <button type="button" class="key-btn" onclick="backspacePhone('borrowerPhone')">⌫</button>
           </div>
         </div>
 
         <div class="form-group">
-          <label>رقم الكتاب</label>
-          <input type="text" class="form-control" id="bookIdInput" readonly style="background: rgba(109,76,54,0.08); font-weight:700;" />
+          <label for="borrowFeedback">ملاحظات / فيدباك عن الكتاب أو الخدمات (اختياري)</label>
+          <textarea id="borrowFeedback" placeholder="شاركنا رأيك في الكتاب، أجواء المكتبة، أو الخدمة..."></textarea>
         </div>
 
-        <div class="form-group">
-          <label>الاسم الكامل</label>
-          <input type="text" class="form-control" id="fullNameInput" placeholder="اكتب اسمك الكامل هنا..." required />
-        </div>
-
-        <div class="form-group">
-          <label>رقم الهاتف</label>
-          <input type="tel" class="form-control" id="phoneInput" placeholder="اضغط على الأرقام بالأسفل أو اكتب الرقم" dir="ltr" style="text-align:right; font-weight:700; letter-spacing:1px;" required />
-
-          <div class="numpad">
-            <button type="button" class="num-btn" onclick="appendDigit('1')">1</button>
-            <button type="button" class="num-btn" onclick="appendDigit('2')">2</button>
-            <button type="button" class="num-btn" onclick="appendDigit('3')">3</button>
-            <button type="button" class="num-btn" onclick="appendDigit('4')">4</button>
-            <button type="button" class="num-btn" onclick="appendDigit('5')">5</button>
-            <button type="button" class="num-btn" onclick="appendDigit('6')">6</button>
-            <button type="button" class="num-btn" onclick="appendDigit('7')">7</button>
-            <button type="button" class="num-btn" onclick="appendDigit('8')">8</button>
-            <button type="button" class="num-btn" onclick="appendDigit('9')">9</button>
-            <button type="button" class="num-btn" onclick="appendDigit('0')">0</button>
-            <button type="button" class="num-btn del-btn" onclick="deleteDigit()">مسح ⌫</button>
-            <button type="button" class="num-btn del-btn" onclick="clearPhone()">إفراغ</button>
-          </div>
-        </div>
-
-        <button type="submit" class="submit-btn" id="borrowSubmitBtn">تسجيل الاستعارة</button>
+        <button type="submit" class="submit-btn">تأكيد الاستعارة</button>
       </form>
     </div>
   </div>
 
-  <div class="modal-overlay" id="returnModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>إرجاع كتاب إلى المكتبة</h2>
-        <button class="close-btn" onclick="closeModals()">✕</button>
+  <!-- نافذة إرجاع كتاب -->
+  <div class="modal-backdrop" id="returnModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <div class="glass-icon" style="width:44px;height:44px;border-radius:14px;">
+            <svg viewBox="0 0 24 24" style="width:22px;height:22px;">
+              <polyline points="9 14 4 9 9 4"></polyline>
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+            </svg>
+          </div>
+          <h2>إرجاع كتاب مستعار</h2>
+        </div>
+        <button type="button" class="close-modal" onclick="closeModals()">✕</button>
       </div>
+
       <form onsubmit="submitReturn(event)">
         <div class="form-group">
-          <label>اختر الكتاب المستعار لإرجاعه</label>
-          <select class="form-control" id="returnBookSelect" required></select>
+          <label for="returnBookSelect">اختر الكتاب المراد إرجاعه</label>
+          <select id="returnBookSelect" required></select>
         </div>
+
         <div class="form-group">
-          <label>اسم المُرجع (اختياري)</label>
-          <input type="text" class="form-control" id="returnNameInput" placeholder="اكتب اسمك..." />
+          <label for="returnerName">اسم المُرجِع (اختياري)</label>
+          <input type="text" id="returnerName" placeholder="يُملأ تلقائياً باسم المستعير إن وُجد" />
         </div>
-        <button type="submit" class="submit-btn" id="returnSubmitBtn">تأكيد إرجاع الكتاب</button>
+
+        <div class="form-group">
+          <label for="returnFeedback">ملاحظات / فيدباك عن الكتاب أو الخدمات (اختياري)</label>
+          <textarea id="returnFeedback" placeholder="كيف كانت تجربتك مع الكتاب أو خدمات مكتبة إرث؟"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" style="background:linear-gradient(135deg, rgba(52,211,153,0.42), rgba(16,185,129,0.32));border-color:rgba(167,243,208,0.65);">تأكيد الإرجاع</button>
       </form>
     </div>
   </div>
 
-  <div class="modal-overlay" id="statusModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="statusModalTitle">قائمة الكتب</h2>
-        <button class="close-btn" onclick="closeModals()">✕</button>
+  <!-- نافذة الاقتراحات العامة -->
+  <div class="modal-backdrop" id="suggestionModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <div class="glass-icon" style="width:44px;height:44px;border-radius:14px;">
+            <svg viewBox="0 0 24 24" style="width:22px;height:22px;">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h2>اقتراحات عامة</h2>
+        </div>
+        <button type="button" class="close-modal" onclick="closeModals()">✕</button>
       </div>
-      <div class="borrowed-list" id="statusListContainer"></div>
+
+      <form onsubmit="submitSuggestion(event)">
+        <div class="form-group">
+          <label for="suggestionName">الاسم (اختياري)</label>
+          <input type="text" id="suggestionName" placeholder="اكتب اسمك أو اتركه فارغاً" />
+        </div>
+
+        <div class="form-group">
+          <label for="suggestionPhone">رقم الهاتف للتواصل (اختياري)</label>
+          <input type="tel" id="suggestionPhone" placeholder="اختياري" />
+        </div>
+
+        <div class="form-group">
+          <label for="suggestionText">اقتراحك أو ملاحظتك العامة</label>
+          <textarea id="suggestionText" placeholder="اقترح كتاباً جديداً، فكرة تطوير للمكتبة، أو ملاحظة على الخدمة..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">إرسال الاقتراح</button>
+      </form>
     </div>
   </div>
 
-  <div class="toast" id="toastMsg">تم تسجيل العملية بنجاح!</div>
+  <div class="toast" id="toastMsg"></div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9fWFIMzen5iRy3dtNFhLk7IFZhEnW3ACoC9FmjO6DtnYE-V_TX7fe0IrI6U3vgsJE/exec;
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9fWFIMzen5iRy3dtNFhLk7IFZhEnW3ACoC9FmjO6DtnYE-V_TX7fe0IrI6U3vgsJE/exec";
 
-    const defaultBooks = [
-      {"id": "و-159", "title": "سُبُل السلام", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1bhrErlKgtNqW0dzOac1RBXC9qr9zmFTz", "summary": "كتاب يجمع بين شرح الأحاديث، والفقه، والاستدلال، ويشرح أحاديث <<بلوغ المرام>> بطريقة تساعد القارئ على فهم الأحكام الشرعية من أدلتها."},
-      {"id": "و-162", "title": "نظرية الدولة", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/12LNqfjbWtRYKHrq1dsySF9iaMshKAbPK", "summary": "الكتاب يعطي القارئ أساسًا لفهم الدولة من الناحية القانونية والسياسية: كيف نشأت، وما مقوماتها، وكيف تُمارس السلطة فيها، وما علاقة الدولة بالقانون والمجتمع.\n\nوهو مناسب لمن يريد مدخلًا إلى القانون الدستوري والعلوم السياسية، خصوصًا لفهم المصطلحات الأساسية قبل التوسع في دراسة القانون."},
-      {"id": "و-163", "title": "٤٠ درساً لمن أدرك رمضان", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/16zRlbSiKRsJSqzx8m2NPEtqy27iZik8v", "summary": "كتاب سهل ومباشر، مناسب للقارئ العام، ويركز على تحويل رمضان من مجرد صيام إلى فرصة للتغيير والإصلاح وزيادة القرب من الله. وقد اختار المؤلف أربعين درسًا للتنوع وسهولة اختيار ما يناسب القارئ، وليس لأن رمضان أربعون يومًا."},
-      {"id": "و-164", "title": "رسائل من القرآن", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1-Ko5iFsz07AYYQoy4vv9ddaSYtP3z8IQ", "summary": "كتاب إيماني أدبي خفيف، هدفه تقريب القارئ من القرآن من خلال التأمل في آياته وربطها بالواقع، وليس كتاب تفسير متخصصًا. لذلك من الأفضل اعتباره خواطر وتدبرات حول القرآن وليس بديلًا عن كتب التفسير المعتمدة."},
-      {"id": "و-166", "title": "سكب العبرات للموت والقبر والسكرات", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1muN_yDRvvXGWFKTGK9AJQM-5k8UU7UB0", "summary": "تحريك القلوب للعمل الصالح، واستغلال العمر قبل فوات الأوان، وزيادة الإيمان باليوم الآخر والتحضير لما بعد الموت عبر المزاوجة بين الأدلة الشرعية والقصص المؤثرة والأسلوب الوعظي البليغ."},
-      {"id": "و-167", "title": "شذا العرف في فنّ الصرف", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1YmtAJ6k83C2NEYLsjy36Pi1a2AX2iai2", "summary": "يركز الكتاب على شرح قواعد بنيات الكلمات العربية (الأفعال والأسماء) والتغيرات التي تطرأ عليها، ويتناول الموضوعات الأساسية"},
-      {"id": "و-168", "title": "مختصر فقه الأسماء الحسنى", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1Mt8F7BGefReDNFGWWbwSLSZvJujxqS5C", "summary": "يهدف الكتاب إلى تعريف المسلم بربه جلّ وعلا من خلال فهم معاني أسمائه الحسنى وتدبرها، وأثر هذا الفهم على سلوك العبد وإيمانه."},
-      {"id": "و-169", "title": "النقص على مجوَّزي المظاهرات والاعتصامات", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1YdHY93i-OZTiswuYxM0FZCdHDN6fDSLW", "summary": "يقوم الكتاب على مناقشة ردود ومسوغات القائلين بجواز المظاهرات والاعتصامات، وردّ أدلتهم من منظور منهج السلف الصالح وأدلة الشريعة، حيث يتناول النقاط."},
-      {"id": "و-170", "title": "تفسير العشر الأواخر من القرآن الكريم", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/12IAxmmB7olRq2IpJfoWqQPzFwknTIzsD", "summary": "يُعدّ هذا الكتيب بمثابة \"حقيبة المسلم المصغرة\"، ويتكون من جزءين رئيسيين:\nتفسير واحكام مبادئ تهم المسلم."},
-      {"id": "و-172", "title": "سندباد البحار", "category": "قصص", "status": "available", "image": "https://lh3.googleusercontent.com/d/12J1vgiNw8Hy9oPRqMlD1A-gIkeLshgWp", "summary": "تتناول القصة إحدى أشهر مغامرات أدب الأطفال العالمي المستوحاة من حكايات «ألف ليلة وليلة»"},
-      {"id": "و-173", "title": "المسجد وبيت المسلم", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1HwflbEtxqf8B_ZbNkvw0S7TZ4jCs5uEc", "summary": "يدور الكتاب حول فكرة أساسية وهي أن المسجد هو الوطن الروحي والبيت الحقيقي للمسلم، حيث يتلقى فيه التربية والتزكية."},
-      {"id": "و-174", "title": "الراوية الخليجية بين التأسيس والتجريب", "category": "روايات", "status": "available", "image": "https://lh3.googleusercontent.com/d/1VLABiSQs3hW-TiCYSAp8ehcHMIYb1dgc", "summary": "يرصد الكتاب مسيرة الرواية في دول الخليج العربي ومراحل تطورها الفني والجمالي،"},
-      {"id": "و-175", "title": "الخلفاء الراشدون", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1rQOk9CUsotBNr9rPX8QtciW8jMkCZzeK", "summary": "يرصد الكتاب سيرة وحياة الخلفاء الراشدين الأربعة (أبو بكر الصديق، عمر بن الخطاب، عثمان بن عفان، علي بن أبي طالب -رضي الله عنهم-) بشكل توثيقي دقيق ومفصل."},
-      {"id": "و-176", "title": "الأخلاق النبوية المعطرة", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1Zq58VzTWIlBrCp3w9WEpYJbfrVmzaFvF", "summary": "ينطلق الكتاب من القول المشهور لعائشة رضي الله عنها حين سُئلت عن خلق النبي ﷺ فقالت: \"كان خلقه القرآن\"."},
-      {"id": "و-177", "title": "ليالي ألف ليلة", "category": "روايات", "status": "available", "image": "https://lh3.googleusercontent.com/d/1s8r83Rfrn0O4kVMAGUumtmSpS-Wmfm64", "summary": "الرواية ليست مجرد إعادة حكي للحكايات الشعبية، بل هي إسقاط فلسفي وسياسي عميق على الواقع المعاصر، يُظهر من خلاله نجيب محفوظ قدرته الفذة على مزج التراث الأدبي بالرمزية الحديثة."},
-      {"id": "و-178", "title": "نبض", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1tGllIeOT9g-a58ZWeUQu1_UYBjd3kVnB", "summary": "الكتاب يمثل رسائل وقبسات مكثفة (\"نبضات\") تهدف إلى تحقيق التوازن النفسي والارتقاء بجودة الحياة والعلاقات."},
-      {"id": "و-179", "title": "نبي الله يونس عليه السلام", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1PSuy0WzQOtdxSMHkehmylnkpwjA48bud", "summary": "تحكي القصة مسيرة نبي الله يونس (ذا النون) في دعوة قومه إلى التوحيد، وخروجه من قريته غاضباً لعدم استجابتهم في البداية."},
-      {"id": "و-180", "title": "الأذكار المنتخبة من كلام سيد الأبرار", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1rd6L7iCJnlOJd-zRHVbvCHCHko-vRh8b", "summary": "يُعدّ من أشهر وأهم الكتب الإسلامية التي جمعت الأذكار والأدعية الواردة عن النبي محمد ﷺ في مختلف أحوال اليوم والليلة."},
-      {"id": "و-182", "title": "السيرة النبوية", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1h4B502TK_HiwpFJQQz-LrAW0VjPk7WYf", "summary": "يستعرض الكتاب حياة النبي محمد ﷺ بالتفصيل، بدءاً من نسبه الشريف ومولده، مروراً ببعثته وهجرته، وحتى غزواته ووفاته."},
-      {"id": "و-183", "title": "روائع البيان", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1qlk7lbaO_ilk_nVBjwGZbthMCmOaagl-", "summary": "يركز الكتاب على الآيات القرآنية التي تتضمن أحكاماً فقهية وتكليفات شرعية، مع شرحها بأسلوب تعليمي ومنهجي حديث."},
-      {"id": "و-184", "title": "قبسات", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1dWUM1sJBxkg3ryT_Eqo-6AmFW7sdLKt2", "summary": "يجمع الكتاب مختارات ونصوصاً مختارة من الخطب المنبرية التي أُلقيت على منبر المسجد الحرام والمسجد النبوي الشريف."},
-      {"id": "و-185", "title": "تفسير سورة الكهف", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1cVdlYLl3sA-r83fFRk6kHfR3obULhBmr", "summary": "التفسير استخراجٌ وإفراد للفوائد والدروس المستفادة من السورة، مستلّة من كتاب \"تيسير الكريم الرحمن في تفسير كلام المنان\" للشيخ عبد الرحمن السعدي (رحمه الله)."},
-      {"id": "و-186", "title": "عدة الصابرين وذخيرة الشاكرين", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1S7svVzVxRjKhLWTJM3bODxwmO8uGmAqA", "summary": "يتناول الكتاب بالشرح والتفصيل معنيين من أعظم منازل الإيمان"},
-      {"id": "و-187", "title": "جفاف المشاعر", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1Iu2RLlf_QsE0hUlVwa0HEJKDcSAoiIeX", "summary": "يتناول الكتاب مشكلة إيمانية ونفسية يصاب بها الكثيرون، وهي \"جفاف المشاعر\" وقسوة القلب، وغياب الخشوع والرقة في التعامل مع الله ومع الآخرين."},
-      {"id": "و-189", "title": "المتجر الرابح في ثواب العمل الصالح", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1yXAwwJidJxmEdB_Puu0LjVGKf01paXS8", "summary": "يجمع الكتاب الأحاديث النبوية والآثار الواردة في بيان أجور وثواب الأعمال الصالحة والعبادات المختلفة."},
-      {"id": "و-190", "title": "ملوك حِميَر وأقيال اليمن", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/11dJFzepBYEOt-4du7bttv1VsUXFz72-9", "summary": "يُعد هذا الكتاب من أمهات المراجع التاريخية والأدبية التي توثق تاريخ اليمن القديم، وأخبار مملكة حِمْيَر، وملوكها وتبابعتها وأقيالها (أمراء المقاطعات)."},
-      {"id": "و-192", "title": "فقه الاستئذان وآثاره التربوية والنفسية", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1loDHAbOHZqv4Ftg4CYPgJXxlVXb--TeA", "summary": "يتناول هذا البحث الفقهي والتربوي أدب وآحكام \"الاستئذان\" في الإسلام، مع بيان ضوابطه الشرعية وكيفية تطبيقه في الحياة اليومية والأسرية."},
-      {"id": "و-194", "title": "مبادئ علم الاقتصاد", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1sjH14C0qqqLFERg8O5X4esCY4nWspPYB", "summary": "يُعد الكتاب مرجعاً تدريسياً أساسياً لطلاب القانون والكلية الشرطية لتعريفهم بأساسيات النظريات الاقتصادية."},
-      {"id": "و-195", "title": "LONGMAN Active study (قاموس)", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1s5trE-WzXDYjx9hih4NqrsUFgBC_0H6o", "summary": "قاموس إنجليزي - إنجليزي تعليمي: مُصمم خصيصاً للطلاب ومتعلمي اللغة الإنجليزية في المستويات المتوسطة وفوق المتوسطة لبناء الحصيلة اللغوية بشكل فعّال."},
-      {"id": "ن-41", "title": "مواقف نقدية من التراث", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1d8LuZQiR4XFPZB72OK_So_GP7DMZzsTT", "summary": "كتاب “مواقف نقدية من التراث” لمحمود أمين العالم يناقش قضايا التراث العربي من منظور نقدي، ويبحث في كيفية فهمه والاستفادة منه بما يتناسب مع قضايا العصر"},
-      {"id": "ن-44", "title": "صفة صلاة النبي صلى الله عليه وسلم", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1QZZuC4qeikbyaCdPHrz7If9SnhXnBVQH", "summary": "كتاب يوضح صفة صلاة النبي ﷺ بالتفصيل، من بداية التكبير حتى التسليم، مع ذكر الأدلة والأحاديث لبيان كيفية أداء الصلاة كما وردت عن النبي ﷺ."},
-      {"id": "ن-39", "title": "كريمة", "category": "روايات", "status": "available", "image": "https://lh3.googleusercontent.com/d/1JlvsNBghHVdhbPE13fKHBfXmVC2rjKro", "summary": "رواية تتناول قصة إنسانية واجتماعية تسلط الضوء على العلاقات والمشاعر والقيم الإنسانية، من خلال أحداث وشخصيات تعكس قضايا المجتمع والتجارب الحياتية"},
-      {"id": "ن-40", "title": "التائبون إلى الله", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1BbI46MoEuZPycImlhpHl-MWpuHFqN3T-", "summary": "كتاب يقدم قصص الأنبياء والرسل والصحابة والصالحين بأسلوب مبسط، بهدف تعليم الأطفال العِبر والقيم الدينية والأخلاقية المستفادة من هذه القصص"},
-      {"id": "ن-17", "title": "العلوم الفيزيائية", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/17tT85YdvYF8H86h5Hms_zv1su97o70PX", "summary": "نبذة مختصرة:\nكتاب تعليمي مبسّط يهدف إلى تعريف القارئ بأساسيات العلوم الفيزيائية بطريقة عملية وسهلة، من خلال التجارب والملاحظات اليومية. يشرح مفاهيم مثل القوة والحركة، الحرارة، الضوء، الكهرباء، المغناطيسية، والمادة مع أنشطة وتجارب تساعد على فهم الظواهر العلمية بدل حفظ المعلومات فقط"},
-      {"id": "ن-16", "title": "تجديد الفكر العربي", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1vsrVNlhlgDngNiz9d0SDaSr7bZaiajoH", "summary": "الكتاب الظاهر هو “تجديد الفكر العربي” للمؤلف الدكتور زكي نجيب محمود.\n\nنبذة مختصرة:\nكتاب فكري يناقش فيه زكي نجيب محمود قضايا تطوير العقل العربي وتجديد طريقة التفكير، ويدعو إلى الجمع بين التراث العربي الأصيل ومناهج التفكير العلمي الحديث. يتناول أهمية النقد، والعقلانية، وتحرير الفكر من الجمود، من أجل بناء نهضة ثقافية وحضارية.\n\nيُعد من الكتب المهمة في مجال الفلسفة والفكر العربي الحديث، ويطرح أسئلة حول كيفية تقدم المجتمع من خلال تغيير أساليب التفكير."},
-      {"id": "ن-15", "title": "تاريخ الدوله العباسيه", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1NCCAX0HHa6ezfisYN770antTk1EWDKj4", "summary": "“تاريخ الدولة العباسية” للمؤلفة د. نبيلة حسن محمد.\n\nنبذة مختصرة:\nيتناول الكتاب تاريخ الدولة العباسية منذ قيامها سنة 132هـ، مرورًا بمراحل قوتها وازدهارها، ثم فترات الضعف والتفكك حتى سقوط بغداد سنة 656هـ. يعرض أهم الخلفاء العباسيين، والنظم السياسية والإدارية، والحياة العلمية والثقافية والاقتصادية في العصر العباسي.\n\nيُعد الكتاب مدخلًا لدراسة واحدة من أهم مراحل التاريخ الإسلامي، حيث شهدت الدولة العباسية تطورًا كبيرًا في العلوم والفنون والترجمة والحضارة."},
-      {"id": "ن-14", "title": "الشاعر مبارك بن حمد العقيلي", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/18etwM2UqgLvYsSSOSWlenFuGhOHMR8eY", "summary": "“الشاعر مبارك بن حمد العقيلي” للمؤلف إبراهيم الهاشمي.\n\nنبذة مختصرة:\nيتناول الكتاب سيرة وحياة الشاعر الإماراتي مبارك بن حمد العقيلي، أحد شعراء الإمارات البارزين، ويعرض نشأته، ورحلته الأدبية، وأسلوبه في الشعر، وأبرز قصائده وموضوعاته التي تناولت الحكمة، والوصف، والمجتمع، والمشاعر الإنسانية.\n\nكما يسلط الضوء على إسهاماته في الحفاظ على الشعر الشعبي الإماراتي وتوثيق التراث الأدبي، ويُعد مرجعًا للتعرف على أحد أعلام الشعر في منطقة الخليج."},
-      {"id": "ن-19", "title": "التدريب الإداري المعاصر", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/13HvQoZUkiRh0q1pE6h-nh24XnjaB8MMt", "summary": "التدريب الإداري المعاصر” للمؤلف الدكتور حسن أحمد العدلاني.\n\nنبذة مختصرة:\nيتناول الكتاب مفاهيم وأساليب التدريب الإداري الحديث، ودوره في تطوير مهارات العاملين ورفع كفاءة المؤسسات. يشرح أسس إعداد البرامج التدريبية، وتحديد الاحتياجات، وطرق تقييم التدريب، إضافة إلى مهارات القيادة والإدارة واتخاذ القرار.\n\nيُعد الكتاب مرجعًا للطلاب والمهتمين بمجال الإدارة وتنمية الموارد البشرية، ويساعد على فهم كيفية استخدام التدريب كوسيلة لتحسين الأداء وتحقيق أهداف المنظمات."},
-      {"id": "ن-11", "title": "ديوان ابن دريد", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1pZt-dSRlEeeoI0fg98oEVE4aXbStFq1h", "summary": "“ديوان ابن دريد”، دراسة وتحقيق عمر بن سالم.\n\nنبذة مختصرة:\nيضم الكتاب مجموعة من أشعار الشاعر العربي ابن دريد الأزدي، أحد أبرز علماء اللغة والأدباء في العصر العباسي. يعرض ديوانه قصائد في موضوعات متعددة مثل الحكمة، والمدح، والوصف، والفخر، والتجارب الإنسانية، مع دراسة وتحقيق يوضح النصوص ويشرح معانيها.\n\nيُعد الكتاب مصدرًا مهمًا للتعرف على الشعر العربي القديم وأساليب اللغة العربية في العصر العباسي، إضافة إلى إبراز مكانة ابن دريد الأدبية والعلمية."},
-      {"id": "ن-10", "title": "الولي الطاهر", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1JVhMYm7addKHcMRv24H8BI_zjS8DdN2_", "summary": "الولي الطاهر” للمؤلف ماهر عمار.\n\nنبذة مختصرة:\nكتاب أدبي يتناول شخصية وتجربة إنسانية ذات طابع تأملي، ويركّز على قضايا الإنسان والمجتمع والقيم الروحية من خلال أسلوب يجمع بين السرد والتحليل. يعرض أفكارًا حول الطهارة النفسية، والإيمان، والعلاقة بين الإنسان ومحيطه.\n\nيقدّم الكتاب رؤية فكرية وأدبية تدعو إلى التأمل في معنى الحياة والبحث عن الصفاء الداخلي."},
-      {"id": "ن-13", "title": "ابن دريد الأزدي", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1xpFcwdXF4qMvLf0lPqPxw6RaHpDiRp_g", "summary": "ابن دريد الأزدي (أبحاث ودراسات) الجزء الثاني”.\n\nنبذة مختصرة:\nكتاب بحثي يتناول حياة وآثار العالم والأديب العربي ابن دريد الأزدي، أحد كبار علماء اللغة والشعر في العصر العباسي. يضم مجموعة من الدراسات التي تبحث في مكانته العلمية، ومؤلفاته، وجهوده في اللغة العربية والأدب والشعر والتاريخ.\n\nيسلط الكتاب الضوء على إسهامات ابن دريد في حفظ التراث العربي، ويقدم تحليلات لأعماله وأفكاره الأدبية واللغوية، مما يجعله مرجعًا للمهتمين بالأدب العربي القديم."},
-      {"id": "ن-8", "title": "التسامح", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/161tiKR4Prmubaz3x9kugPX464_HGucxW", "summary": "تسامح” (العدد 15)، وهي مجلة تعنى بـ الثقافة والفكر الإسلامي.\n\nنبذة مختصرة:\nمجلة فكرية وثقافية تتناول موضوعات مرتبطة بالإسلام والحضارة، وتركّز على قضايا التسامح، الحوار، التعايش، الفكر المعتدل، والقراءات الثقافية المعاصرة. تضم مقالات ودراسات تهدف إلى نشر الوعي وتعزيز الفهم المتوازن للقضايا الدينية والاجتماعية.\n\nتستهدف المجلة الباحثين والمهتمين بالفكر والثقافة الإسلامية، وتقدم رؤى وتحليلات حول قضايا الإنسان والمجتمع."},
-      {"id": "ن-9", "title": "تفسير العشر الأخير من القرآن الكريم", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1do0BVqSufXKXoxSXFv8eEsSL2g6DUAlt", "summary": "تفسير العشر الأخير من القرآن الكريم” من كتاب زبدة التفسير.\n\nنبذة مختصرة:\nكتاب مختصر يشرح معاني وآيات الجزء الأخير من القرآن الكريم (العشر الأخير) بأسلوب سهل وميسر، مع توضيح مفردات الآيات، وأسباب النزول عند الحاجة، والفوائد والدروس المستفادة منها.\n\nيهدف الكتاب إلى مساعدة القارئ على فهم القرآن وتدبر معانيه، وهو مناسب للمبتدئين ولمن يرغب في مراجعة تفسير السور القصيرة بأسلوب واضح ومختصر."},
-      {"id": "ن-12", "title": "فؤاد زكريا: السيرة والمعارك الفكرية", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/16wRUtY0WWoJ6pdY1Dmbku9CO8Qsn-Kx7", "summary": "فؤاد زكريا: السيرة والمعارك الفكرية” ضمن سلسلة الحوارات (10).\n\nنبذة مختصرة:\nيتناول الكتاب حياة وأفكار المفكر والفيلسوف المصري فؤاد زكريا، أحد أبرز المدافعين عن العقلانية والتفكير النقدي في العالم العربي. يعرض مسيرته العلمية والفكرية، ومواقفه من قضايا مثل العقلانية، التنوير، حرية الفكر، ونقد الخرافة والتعصب.\n\nكما يناقش أهم معاركه الفكرية والحوارية مع التيارات المختلفة، ويقدم رؤية حول إسهاماته في الفلسفة والثقافة العربية الحديثة."},
-      {"id": "ن-7", "title": "الرومان", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1ljldUZ8SpW3IRzkbdarwBTz2cdBf5EEq", "summary": "الرومان” ضمن سلسلة دراسات في تاريخ الحضارات القديمة، للمؤلف د. كورشين الشيخ.\n\nنبذة مختصرة:\nيتناول الكتاب تاريخ الحضارة الرومانية منذ نشأتها وتطورها، مرورًا بمراحل توسع الإمبراطورية الرومانية ونظامها السياسي والعسكري والاجتماعي. كما يعرض إنجازات الرومان في مجالات القانون، والهندسة، والعمارة، والثقافة، إضافة إلى أسباب قوة الإمبراطورية ثم عوامل ضعفها وسقوطها.\n\nيُعد الكتاب مدخلًا مبسطًا للتعرف على واحدة من أعظم الحضارات التي أثرت في تاريخ العالم القديم."},
-      {"id": "ن-6", "title": "الفن والحلم والفعل", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1tukw6mRKxYPRVeFqY1rqy5ZQEkg9-hUc", "summary": "الفن والحلم والفعل» للمؤلف جبرا إبراهيم جبرا.\n\nنبذة مختصرة:\nكتاب نقدي وفكري يتناول فيه جبرا إبراهيم جبرا الفن والأدب والإبداع وعلاقتها بالإنسان والحياة. يناقش دور الخيال والحلم في العملية الإبداعية، وكيف يتحول الفكر والرؤية الفنية إلى فعل يؤثر في المجتمع والثقافة.\n\nيقدم الكتاب مجموعة من التأملات والدراسات النقدية التي تعكس رؤية جبرا للفن بوصفه وسيلة للتعبير عن الإنسان وتجربته وتطلعاته."},
-      {"id": "ن-4", "title": "السعاده", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1NVSoRT7u6VQkp9xwY11WJWSf6lZTknFP", "summary": "“السعادة” للمؤلفة أم عبد الله عاطف.\n\nنبذة مختصرة:\nكتاب إيماني وتربوي يتناول مفهوم السعادة الحقيقية من منظور روحي ونفسي، ويوضح أن السعادة لا ترتبط فقط بالمال أو الظروف الخارجية، بل تنبع من الإيمان، والرضا، وحسن التعامل مع الحياة، والقرب من الله.\n\nيقدم الكتاب أفكارًا ونصائح تساعد القارئ على التخلص من القلق وزيادة الطمأنينة، والبحث عن السعادة بأسلوب يجمع بين التأمل والتوجيه الديني."},
-      {"id": "ن-5", "title": "مقدمة في النقد الأدبي", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1xfVNIMMW5wikI4HsGyKR2tDQcD_Kv2wu", "summary": "مقدمة في النقد الأدبي” للمؤلف الدكتور علي جواد الطاهر.\n\nنبذة مختصرة:\nكتاب أكاديمي يعرّف القارئ بأسس النقد الأدبي ومفاهيمه، ويشرح طبيعة العمل النقدي ودور الناقد في تحليل النصوص الأدبية. يتناول موضوعات مثل مفهوم الأدب، أنواع النقد، مناهج النقد الأدبي، وعناصر دراسة الشعر والنثر.\n\nيُعد الكتاب مدخلًا مهمًا للطلاب والمهتمين بالأدب، حيث يجمع بين الجانب النظري والتطبيقي لفهم كيفية قراءة الأعمال الأدبية وتحليلها."},
-      {"id": "ن-3", "title": "تجارب إماراتية شابة في الرواية", "category": "روايات", "status": "available", "image": "https://lh3.googleusercontent.com/d/1QIAxWHA5Db3hB_VfjaZx5zBWzdpLiZKX", "summary": "تجارب إماراتية شابة في الرواية” ضمن سلسلة الندوات (15).\n\nنبذة مختصرة:\nكتاب نقدي يسلّط الضوء على تجارب عدد من الروائيين الإماراتيين الشباب، ويتناول بداياتهم الأدبية، وموضوعات رواياتهم، وأساليبهم في الكتابة، ودور الرواية الإماراتية في التعبير عن قضايا المجتمع والتحولات الثقافية.\n\nيضم الكتاب دراسات وحوارات حول أعمال مجموعة من الكتّاب، ويهدف إلى التعريف بالمشهد الروائي الإماراتي الحديث وتشجيع الاهتمام بالأدب المحلي."},
-      {"id": "ن-2", "title": "الشعر العربي الحديث وأدبه", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1aTeWa1FC9DvF3BIV2MiLS0SzLPToZjS4", "summary": "الشعر العربي الحديث وأدبه» للدكتور محمد مصطفى هدّارة.\n\nنبذة مختصرة:\nيتناول الكتاب تطور الشعر العربي الحديث وخصائصه الفنية والأدبية، مع دراسة الاتجاهات والمدارس الشعرية التي ظهرت في العصر الحديث وأبرز التحولات التي طرأت على لغة الشعر وأسلوبه وموضوعاته.\n\nكما يوضح علاقة الشعر الحديث بالتراث العربي وتأثره بالمتغيرات الثقافية والاجتماعية، ويُعد مناسبًا للمهتمين بتاريخ الأدب والشعر العربي الحديث."},
-      {"id": "س-151", "title": "تصميم البحث الاجتماعي: الأسس والاستراتيجيات", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1l2Kr6Twm3-CCD0ohr-klCMR_BzZTDEz6", "summary": "تصميم البحث الاجتماعي: الأسس والاستراتيجيات” للمؤلف الدكتور علي عبد الرازق جلبي.\n\nنبذة مختصرة:\nكتاب متخصص في مناهج البحث الاجتماعي يشرح كيفية إعداد وتصميم البحوث في مجال علم الاجتماع، بدءًا من تحديد مشكلة البحث وصياغة الفرضيات، مرورًا باختيار المناهج والأدوات المناسبة لجمع البيانات، وانتهاءً بتحليل النتائج وكتابة التقرير العلمي.\n\nيُعد مرجعًا مهمًا لطلاب علم الاجتماع والعلوم الإنسانية، ويساعد الباحثين على فهم الخطوات العلمية اللازمة لإجراء بحث اجتماعي دقيق ومنظم."},
-      {"id": "س-171", "title": "علم اجتماع التنظيم ومشكلات العمل", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1kWQZ4714zPz7UC0LvMugO2MqSikKShUD", "summary": "علم اجتماع التنظيم ومشكلات العمل»، من منشورات جامعة دمشق، كلية الآداب والعلوم الإنسانية، قسم علم الاجتماع، للمؤلفين أ.د. أحمد الأصفر ود. أديب عقيل.\n\nنبذة مختصرة:\nيتناول الكتاب موضوع التنظيم داخل مؤسسات العمل من منظور علم الاجتماع، ويشرح العلاقات بين العاملين، والهياكل الإدارية، وتقسيم الأدوار، والسلطة والاتصال داخل المؤسسة.\n\nكما يناقش أبرز مشكلات العمل مثل الصراعات التنظيمية، ضعف الدافعية، الغياب، دوران العمالة، وضغوط العمل، وتأثير هذه المشكلات في إنتاجية الأفراد وكفاءة المؤسسة.\n\nيُعد مناسبًا لطلاب علم الاجتماع والإدارة والموارد البشرية."},
-      {"id": "ن-1", "title": "قوة الحب و التسامح", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1rYyW1wTk2eajmlIwIi3h8WDfJXO7_Yqk", "summary": "قوة الحب والتسامح» للكاتب والمحاضر د. إبراهيم الفقي.\n\nنبذة مختصرة:\nيتناول الكتاب أثر الحب والتسامح في حياة الإنسان، وكيف يمكن للتخلص من الغضب والضغينة والمشاعر السلبية أن ينعكس على الراحة النفسية والعلاقات مع الآخرين. ويركز على أهمية تقبّل الذات، ومسامحة الآخرين، والنظر إلى التجارب الصعبة باعتبارها فرصًا للتعلم والنمو.\n\nالكتاب ينتمي إلى مجال التنمية البشرية وتطوير الذات، وأسلوبه مبسط وتحفيزي، مع أفكار عملية تساعد على بناء حياة أكثر هدوءًا وإيجابية."},
-      {"id": "س-201", "title": "علم الاجتماع العائلي", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1kR1UFhijSkcpIUxmdV3MpjOFYN_Stegy", "summary": "“علم الاجتماع العائلي”، من إعداد مجموعة من أساتذة علم الاجتماع.\n\nنبذة مختصرة:\nيتناول الكتاب دراسة الأسرة باعتبارها مؤسسة اجتماعية أساسية، ويبحث في نشأتها ووظائفها ودورها في بناء المجتمع. كما يناقش موضوعات مثل العلاقات الأسرية، الزواج، التنشئة الاجتماعية للأطفال، التغيرات التي طرأت على الأسرة الحديثة، والمشكلات الأسرية.\n\nيُعد الكتاب مرجعًا لطلاب علم الاجتماع والعلوم الإنسانية لفهم طبيعة الأسرة وعلاقتها بالمجتمع والتحولات الاجتماعية التي تؤثر فيها."},
-      {"id": "س-191", "title": "علم الاجتماع الحضري: المفاهيم - القضايا - المشكلات", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1Og_3FSHv9lc0FVrOga2eZD_oxA_MEZ6W", "summary": "علم الاجتماع الحضري: المفاهيم - القضايا - المشكلات” للمؤلف الأستاذ الدكتور سعيد ناصف.\n\nنبذة مختصرة:\nيتناول الكتاب دراسة المجتمع الحضري والمدينة من منظور علم الاجتماع، موضحًا نشأة المدن وتطورها، وخصائص الحياة الحضرية، والعلاقات الاجتماعية داخل البيئة الحضرية.\n\nكما يناقش أهم القضايا والمشكلات الحضرية مثل التوسع العمراني، الهجرة إلى المدن، الفقر الحضري، العشوائيات، التغير الاجتماعي، وتأثير التحضر في سلوك الأفراد وبنية المجتمع.\n\nيُعد الكتاب مرجعًا مهمًا لطلاب علم الاجتماع والتخطيط الاجتماعي والعلوم الإنسانية لفهم طبيعة الحياة في المدن الحديثة."},
-      {"id": "س-161", "title": "الاتجاهات الحديثة في المجال المدرسي", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1zanLLcAxhOKRhn7HFQxmvVIhq_zETXVL", "summary": "«الاتجاهات الحديثة في المجال المدرسي» للمؤلف الأستاذ الدكتور ماهر أبو المعاطي علي.\n\nنبذة مختصرة:\nيتناول الكتاب الخدمة الاجتماعية في البيئة المدرسية، ويوضح دور الأخصائي الاجتماعي في التعامل مع الطلاب ومشكلاتهم ومساعدتهم على التكيف والنجاح داخل المدرسة.\n\nكما يناقش الاتجاهات والأساليب الحديثة في معالجة المشكلات السلوكية والاجتماعية والتعليمية، والتعاون بين المدرسة والأسرة والمجتمع، وتطوير البرامج والأنشطة التي تدعم الطلاب"},
-      {"id": "س-231", "title": "أسس الخدمة الاجتماعية", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1iw3V9b0viUkUV-Rl6tcDX1zuqNQVa4K5", "summary": "«أسس الخدمة الاجتماعية» للمؤلف الأستاذ الدكتور محمد سيد فهمي.\n\nنبذة مختصرة:\nيتناول الكتاب المبادئ الأساسية لمهنة الخدمة الاجتماعية، ويشرح أهدافها ومجالاتها وطرق ممارستها مع الأفراد والجماعات والمجتمعات. كما يعرض دور الأخصائي الاجتماعي في دراسة المشكلات الاجتماعية، وتقديم المساعدة، وتحسين قدرة الأفراد على التكيف مع بيئتهم.\n\nويُعد الكتاب مدخلًا مناسبًا لطلاب الخدمة الاجتماعية وعلم الاجتماع لفهم الأسس النظرية والمهنية التي تقوم عليها الممارسة الاجتماعية."},
-      {"id": "س-241", "title": "المدخل إلى علم النفس الاجتماعي", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1l_1WpuhjUwfxLk-E8bZCyGo5C42tLBj5", "summary": "المدخل إلى علم النفس الاجتماعي» للمؤلفين الأستاذ الدكتور محمد جاسم العبيدي والدكتور باسم محمد ولي.\n\nنبذة مختصرة:\nيتناول الكتاب أساسيات علم النفس الاجتماعي، وهو العلم الذي يدرس كيف يتأثر تفكير الإنسان ومشاعره وسلوكه بوجود الآخرين والمجتمع المحيط به.\n\nيناقش موضوعات مثل الاتجاهات، التفاعل الاجتماعي، الجماعات، القيادة، التنشئة الاجتماعية، التأثير والإقناع، والسلوك داخل المجتمع، ويشرح العلاقة بين الفرد والبيئة الاجتماعية"},
-      {"id": "س-291", "title": "النظرية في علم الاجتماع", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1proOsGq_FYWNXBwXlT3UVHyKvAEeIRTm", "summary": "النظرية في علم الاجتماع: البناء والانتهاء» للدكتور عثمان سراج الدين فتح الرحمن، إصدار عام 2012.\n\nنبذة مختصرة:\nيتناول الكتاب النظريات الأساسية في علم الاجتماع وكيف نشأت وتطورت، ويوضح دور النظرية في تفسير المجتمع والعلاقات والظواهر الاجتماعية.\n\nكما يناقش كيفية بناء النظرية الاجتماعية وتكوين مفاهيمها وافتراضاتها، ومراحل تطورها أو تراجعها وانتهائها، مع ربط الجانب النظري بدراسة الواقع الاجتماعي"},
-      {"id": "س-181", "title": "الثقافه في الإسلام", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/136B7riFrTtAdvhvK5KuuxYTmbPZ_XAe4", "summary": "الثقافة في الإسلام».\n\nنبذة مختصرة:\nيتناول الكتاب مفهوم الثقافة في المنظور الإسلامي، وأسسها ومصادرها، ودور الإسلام في بناء الإنسان فكريًا وأخلاقيًا وحضاريًا. كما يناقش علاقة الثقافة بالعقيدة والشريعة والقيم الإسلامية، وأثرها في تكوين شخصية المسلم والمجتمع. 📖"},
-      {"id": "س-281", "title": "الإحصاء في التربية وعلم النفس", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/134Dd4cUqDSlOImzQ-ryZb7zz_BG6mkNk", "summary": "«الإحصاء في التربية وعلم النفس».\n\nنبذة مختصرة:\nيتناول الكتاب أسس ومفاهيم الإحصاء المستخدمة في مجالات التربية وعلم النفس، ويوضح طرق جمع البيانات وتنظيمها وتحليلها وتفسيرها. كما يشرح تطبيقات إحصائية باستخدام برامج مثل SPSS، مع عرض أساليب القياس والاختبارات الإحصائية التي تساعد الباحثين والطلاب في إجراء الدراسات العلمية"},
-      {"id": "س-211", "title": "علم الإنسان", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1IbPRBTrr4XWVnVhXT9wBD1J9ZQ_iHAhF", "summary": "«علم الإنسان: مدخل عام»، من إعداد مجموعة من أساتذة قسم الاجتماع بجامعة الإمارات العربية المتحدة.\n\nنبذة مختصرة:\nيقدم الكتاب مدخلًا إلى علم الإنسان (الأنثروبولوجيا)، ويتناول دراسة الإنسان من الجوانب الاجتماعية والثقافية والحضارية، وتطور المجتمعات والعادات والتقاليد، وكيفية اختلاف الثقافات وتأثير البيئة والمجتمع في حياة الإنسان"},
-      {"id": "س-221", "title": "الإعلام و المجتمع", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1VfIlf38mIoF3hxRD3qQ5x_FzME7wy0Pa", "summary": "«الإعلام والمجتمع».\n\nنبذة مختصرة:\nيتناول الكتاب العلاقة بين وسائل الإعلام والمجتمع، ودور الإعلام في تشكيل الرأي العام ونقل الأفكار والقيم والثقافات. كما يناقش تأثير وسائل الإعلام على سلوك الأفراد، والتغيرات الاجتماعية، وأهمية الإعلام في التنمية والتواصل بين أفراد المجتمع"},
-      {"id": "س-261", "title": "علم اجتماع الإعلام", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1SzNN8-BKWk3cDKX8blQzALFH8yCTlHKU", "summary": "«علم اجتماع الإعلام: رؤية سوسيولوجية مستقبلية» للمؤلف حميد جاعِد محسن الدليمي.\n\nنبذة مختصرة:\nيتناول الكتاب دراسة العلاقة بين الإعلام والمجتمع من منظور علم الاجتماع، موضحًا دور وسائل الإعلام في تشكيل الوعي الاجتماعي والثقافي، وتأثيرها في سلوك الأفراد والجماعات. كما يناقش تطور الإعلام في ظل التحولات الحديثة والتكنولوجيا، ومستقبل العلاقة بين المجتمع ووسائل الاتصال"},
-      {"id": "س-251", "title": "مدخل إلى علم النفس", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1RiFMsGgkadAH6YInD1vRRi4aARDZpki5", "summary": "«مدخل إلى علم النفس».\n\nنبذة مختصرة:\nيقدم الكتاب مقدمة شاملة لعلم النفس، موضحًا مفهومه وتاريخه ومجالاته المختلفة، مع تناول موضوعات مثل السلوك الإنساني، الدوافع، الإدراك، التعلم، الشخصية، والعمليات العقلية. يهدف إلى تعريف القارئ بأساسيات علم النفس وفهم كيفية تأثير العوامل النفسية في سلوك الإنسان وتفاعله مع البيئة"},
-      {"id": "س-271", "title": "أسس البحث الاجتماعي", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1LEwRINI828-Q9XG9XSp6a94lfdVSfyfY", "summary": "«أسس البحث الاجتماعي» للمؤلف الأستاذ الدكتور محمد محمود الجوهري.\n\nنبذة مختصرة:\nيتناول الكتاب المبادئ الأساسية للبحث الاجتماعي، ويوضح مفهوم البحث العلمي في علم الاجتماع، ومناهجه وأدواته، وطرق جمع البيانات وتحليلها. كما يشرح خطوات إعداد البحوث الاجتماعية بدءًا من تحديد المشكلة ووضع الفرضيات حتى كتابة النتائج والتوصيات"},
-      {"id": "ن-78", "title": "الصور الإبداعية في شعر سلطان العويس", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1WUIZbc-6cuoZWLiC2Q2zXeKPftm3AG1Z", "summary": "يتحدث الكتاب عن الصور الإبداعية والجمالية في شعر الشاعر الإماراتي سلطان العويس، ويوضح كيف استخدم الشاعر الخيال والتشبيهات والتعبيرات الجميلة في قصائده، لإيصال أفكاره ومشاعره بطريقة أدبية مميزة."},
-      {"id": "ن-77", "title": "العراق الحضارة", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1NTUJEQH04QkTLzHMpjc6nhxmxDNgqcix", "summary": "يتحدث الكتاب عن تاريخ العراق وحضارته العريقة، ويعرّف القارئ بالحضارات القديمة التي نشأت على أرضه، مثل الحضارة السومرية والبابلية والآشورية، كما يتناول الآثار والمعالم التاريخية التي تميز العراق، ودوره المهم في بناء الحضارة الإنسانية."},
-      {"id": "ن-76", "title": ": الثقافة في الخليج العربي بين المتحرك والساكن.", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1fFOawitFZ9arVB6HJxx1_jcY9V2sLxQb", "summary": "يتناول الكتاب الثقافة في دول الخليج العربي، ويسلط الضوء على العادات والتقاليد والتراث الشعبي، والتغيرات الثقافية والاجتماعية التي شهدتها المجتمعات الخليجية، مع توضيح العلاقة بين المحافظة على التراث ومواكبة التطور والتحديث."},
-      {"id": "ن-80", "title": "غانم غباش – نفرح ونغير العالم.", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1g9dUQOzQ8fkF-_0Wjm-qZOVl5Vualt6L", "summary": "يتحدث الكتاب عن حياة غانم غباش، أحد رواد الصحافة والثقافة في دولة الإمارات العربية المتحدة، ويسلط الضوء على إنجازاته وأفكاره ودوره في نشر الوعي والثقافة، ودعمه لحرية التعبير والتغيير الإيجابي في المجتمع الإماراتي."},
-      {"id": "ن-83", "title": "إني جاعل في الأرض خليفة", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1wUZO9HcjfUE5FfV1gpHc-f0jF2IxoTLD", "summary": "يتحدث الكتاب عن دور الإنسان في إعمار الأرض، وتحمل المسؤولية، والعمل الصالح، ونشر الخير بين الناس. كما يوضح أهمية أن يكون للإنسان هدف ورسالة في حياته، وأن يسعى لترك أثر إيجابي في المجتمع من خلال الأخلاق والعمل والإيمان بالله."},
-      {"id": "ن-82", "title": "مع تحيات لؤلؤة دبي", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/15Lm_kjKbs6kmgVQYxocJVTmZ8fZC9Iiy", "summary": "يتناول الكتاب موضوع الزكاة والصدقة المفروضة في الإسلام، ويوضح أحكامها وشروطها وكيفية أدائها، ومن يستحق الحصول عليها، مع بيان أهميتها في مساعدة المحتاجين وتحقيق الت"},
-      {"id": "ن-81", "title": "السلام عليكم", "category": "كتب دينية", "status": "available", "image": "https://lh3.googleusercontent.com/d/13dRPlj-zAchYrzLVg1ckQ9F101bKqlyc", "summary": "يحتوي الكتاب على مجموعة من الخواطر والمقالات والرسائل الهادفة التي تتناول موضوعات متنوعة في الحياة، مثل الأخلاق والفضيلة والإصلاح الاجتماعي والتسامح والقراءة ونشر الخير بين الناس. ويقدم المؤلف أفكاره بأسلوب أدبي جميل ولغة عربية سهلة ومفهومة، بهدف توجيه القارئ إلى الإيجابية والعمل"},
-      {"id": "ن-79", "title": "إدارة الوقت", "category": "كتب ثقافية", "status": "available", "image": "https://lh3.googleusercontent.com/d/1oI2lcALGaqKnWfgegZ-YOtDeowC3QP4L", "summary": "يتناول الكتاب أهمية الوقت في حياة الإنسان، وكيفية استغلاله بطريقة صحيحة لتحقيق الأهداف والنجاح. كما يوضح أهمية تنظيم الأعمال، وترتيب الأولويات، والابتعاد عن التسويف وإضاعة الوقت، للوصول إلى حياة أكثر إنجازاً وتنظيماً."}
+    const DEFAULT_BOOKS = [
+      // الكتب الدينية (18)
+      { id: "R-01", title: "الرحيق المختوم", category: "الكتب الدينية" },
+      { id: "R-02", title: "الداء والدواء", category: "الكتب الدينية" },
+      { id: "R-03", title: "الفوائد", category: "الكتب الدينية" },
+      { id: "R-04", title: "لأنك الله", category: "الكتب الدينية" },
+      { id: "R-05", title: "فاتتني صلاة", category: "الكتب الدينية" },
+      { id: "R-06", title: "رقائق القرآن", category: "الكتب الدينية" },
+      { id: "R-07", title: "النبأ العظيم", category: "الكتب الدينية" },
+      { id: "R-08", title: "صور من حياة الصحابة", category: "الكتب الدينية" },
+      { id: "R-09", title: "مع النبي", category: "الكتب الدينية" },
+      { id: "R-10", title: "على خطى الحبيب", category: "الكتب الدينية" },
+      { id: "R-11", title: "رسائل من القرآن", category: "الكتب الدينية" },
+      { id: "R-12", title: "رسائل من النبي", category: "الكتب الدينية" },
+      { id: "R-13", title: "تذوق العبادات", category: "الكتب الدينية" },
+      { id: "R-14", title: "مدارج السالكين (مختصر)", category: "الكتب الدينية" },
+      { id: "R-15", title: "صيد الخاطر", category: "الكتب الدينية" },
+      { id: "R-16", title: "أول مرة أتدبر القرآن", category: "الكتب الدينية" },
+      { id: "R-17", title: "إلى الجيل الصاعد", category: "الكتب الدينية" },
+      { id: "R-18", title: "حديث الصباح", category: "الكتب الدينية" },
+
+      // الكتب الثقافية (20)
+      { id: "C-01", title: "العادات الذرية", category: "الكتب الثقافية" },
+      { id: "C-02", title: "فن اللامبالاة", category: "الكتب الثقافية" },
+      { id: "C-03", title: "الأب الغني والأب الفقير", category: "الكتب الثقافية" },
+      { id: "C-04", title: "سيكولوجية المال", category: "الكتب الثقافية" },
+      { id: "C-05", title: "قوة العادات", category: "الكتب الثقافية" },
+      { id: "C-06", title: "التفكير السريع والبطيء", category: "الكتب الثقافية" },
+      { id: "C-07", title: "كيف تكسب الأصدقاء وتؤثر في الناس", category: "الكتب الثقافية" },
+      { id: "C-08", title: "محاط بالحمقى", category: "الكتب الثقافية" },
+      { id: "C-09", title: "عقدك النفسية سجنك الأبدي", category: "الكتب الثقافية" },
+      { id: "C-10", title: "نظرية الفستق", category: "الكتب الثقافية" },
+      { id: "C-11", title: "مقدمة ابن خلدون (مختارات)", category: "الكتب الثقافية" },
+      { id: "C-12", title: "شروط النهضة", category: "الكتب الثقافية" },
+      { id: "C-13", title: "مشكلة الأفكار في العالم الإسلامي", category: "الكتب الثقافية" },
+      { id: "C-14", title: "الذكاء العاطفي", category: "الكتب الثقافية" },
+      { id: "C-15", title: "ابدأ باللماذا", category: "الكتب الثقافية" },
+      { id: "C-16", title: "العمل العميق", category: "الكتب الثقافية" },
+      { id: "C-17", title: "الرجال من المريخ والنساء من الزهرة", category: "الكتب الثقافية" },
+      { id: "C-18", title: "لا بطل يولد", category: "الكتب الثقافية" },
+      { id: "C-19", title: "تاريخ القراءة", category: "الكتب الثقافية" },
+      { id: "C-20", title: "عمان عبر التاريخ (مختارات)", category: "الكتب الثقافية" },
+
+      // الروايات (20)
+      { id: "N-01", title: "أرض زيكولا", category: "الروايات" },
+      { id: "N-02", title: "أماريتا", category: "الروايات" },
+      { id: "N-03", title: "في قلبي أنثى عبرية", category: "الروايات" },
+      { id: "N-04", title: "خولة", category: "الروايات" },
+      { id: "N-05", title: "يوتوبيا", category: "الروايات" },
+      { id: "N-06", title: "البؤساء", category: "الروايات" },
+      { id: "N-07", title: "الجريمة والعقاب", category: "الروايات" },
+      { id: "N-08", title: "الخيميائي", category: "الروايات" },
+      { id: "N-09", title: "عداء الطائرة الورقية", category: "الروايات" },
+      { id: "N-10", title: "ألف شمس ساطعة", category: "الروايات" },
+      { id: "N-11", title: "ساق البامبو", category: "الروايات" },
+      { id: "N-12", title: "قواعد العشق الأربعون", category: "الروايات" },
+      { id: "N-13", title: "ثلاثية غرناطة", category: "الروايات" },
+      { id: "N-14", title: "عزازيل", category: "الروايات" },
+      { id: "N-15", title: "1984", category: "الروايات" },
+      { id: "N-16", title: "مزرعة الحيوان", category: "الروايات" },
+      { id: "N-17", title: "الطنطورية", category: "الروايات" },
+      { id: "N-18", title: "أولاد حارتنا", category: "الروايات" },
+      { id: "N-19", title: "سيدات القمر", category: "الروايات" },
+      { id: "N-20", title: "نبض", category: "الروايات" },
+
+      // القصص (16)
+      { id: "S-01", title: "كليلة ودمنة", category: "القصص" },
+      { id: "S-02", title: "الأمير الصغير", category: "القصص" },
+      { id: "S-03", title: "الشيخ والبحر", category: "القصص" },
+      { id: "S-04", title: "النظرات (مختارات قصصية)", category: "القصص" },
+      { id: "S-05", title: "العبرات", category: "القصص" },
+      { id: "S-06", title: "أرني أنظر إليك", category: "القصص" },
+      { id: "S-07", title: "حديث المساء", category: "القصص" },
+      { id: "S-08", title: "ما وراء الطبيعة (مختارات)", category: "القصص" },
+      { id: "S-09", title: "ألف ليلة وليلة (مختارات)", category: "القصص" },
+      { id: "S-10", title: "قصص العرب", category: "القصص" },
+      { id: "S-11", title: "رجال في الشمس", category: "القصص" },
+      { id: "S-12", title: "عائد إلى حيفا", category: "القصص" },
+      { id: "S-13", title: "النبي", category: "القصص" },
+      { id: "S-14", title: "الأجنحة المتكسرة", category: "القصص" },
+      { id: "S-15", title: "حكايات من التراث العماني", category: "القصص" },
+      { id: "S-16", title: "مجموعة قصصية قصيرة", category: "القصص" }
     ];
 
-    let books = JSON.parse(localStorage.getItem("irth_library_v1_books")) || defaultBooks;
+    const STORAGE_KEY = "irth_library_books_v2";
+    let currentCategory = "الكل";
+    let books = loadBooks();
 
-    function saveAndRender() {
-      localStorage.setItem("irth_library_v1_books", JSON.stringify(books));
+    function loadBooks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_BOOKS.map(b => ({ ...b, borrowed: false, borrower: "", phone: "" }));
+    }
+
+    function saveBooks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+      } catch (e) {}
+    }
+
+    function updateStats() {
       const total = books.length;
-      const available = books.filter(b => b.status === "available").length;
-      const borrowed = total - available;
-
+      const borrowed = books.filter(b => b.borrowed).length;
+      const available = total - borrowed;
       document.getElementById("totalCount").textContent = total;
       document.getElementById("availableCount").textContent = available;
       document.getElementById("borrowedCount").textContent = borrowed;
+    }
 
-      ["كتب دينية", "كتب ثقافية", "روايات", "قصص"].forEach(cat => {
-        const count = books.filter(b => b.category === cat && b.status === "available").length;
-        const el = document.getElementById("count-" + cat);
-        if (el) {
-          el.textContent = count > 0 ? `${count} متاح للاستعارة` : "لا توجد نسخ متاحة حالياً";
-        }
+    function selectCategory(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderBooks();
+    }
+
+    function renderBooks() {
+      updateStats();
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const grid = document.getElementById("booksGrid");
+
+      const filtered = books.filter(b => {
+        const matchCat = currentCategory === "الكل" || b.category === currentCategory;
+        const matchQuery = !q || b.title.toLowerCase().includes(q) || b.id.toLowerCase().includes(q);
+        return matchCat && matchQuery;
       });
-    }
 
-    function openBorrowModal(category) {
-      document.getElementById("modalCategoryTitle").textContent = `استعارة من قسم: ${category}`;
-      const select = document.getElementById("bookSelect");
-      select.innerHTML = "";
-
-      const availableInCat = books.filter(b => b.category === category && b.status === "available");
-
-      if (availableInCat.length === 0) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "لا توجد كتب متاحة حالياً في هذا القسم";
-        select.appendChild(opt);
-        document.getElementById("bookIdInput").value = "-";
-        document.getElementById("bookCodeBadge").textContent = "رقم الكتاب: -";
-        document.getElementById("bookPreviewTitle").textContent = "لا توجد نسخ متاحة";
-        document.getElementById("bookSummaryText").textContent = "";
-        document.getElementById("bookCoverImg").style.display = "none";
-        document.getElementById("borrowSubmitBtn").disabled = true;
-      } else {
-        availableInCat.forEach(book => {
-          const opt = document.createElement("option");
-          opt.value = book.id;
-          opt.textContent = `[${book.id}] — ${book.title}`;
-          select.appendChild(opt);
-        });
-        document.getElementById("borrowSubmitBtn").disabled = false;
-        syncBookDetails();
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="glass-card" style="grid-column:1/-1;padding:28px;text-align:center;color:var(--text-muted);">لا توجد كتب مطابقة للبحث الحالي.</div>`;
+        return;
       }
 
-      document.getElementById("borrowModal").classList.add("active");
-    }
+      grid.innerHTML = filtered.map(b => {
+        const statusClass = b.borrowed ? "status-borrowed" : "status-available";
+        const statusText = b.borrowed ? "مستعار" : "متاح";
+        const actionBtn = b.borrowed
+          ? `<button type="button" class="return-btn" onclick="openReturnModal('${b.id}')">إرجاع الكتاب</button>`
+          : `<button type="button" onclick="openBorrowModal('${b.id}')">استعارة الكتاب</button>`;
 
-    function syncBookDetails() {
-      const selectedId = document.getElementById("bookSelect").value;
-      const book = books.find(b => b.id === selectedId);
-      if (!book) return;
-
-      document.getElementById("bookIdInput").value = book.id;
-      document.getElementById("bookCodeBadge").textContent = `رقم الكتاب: ${book.id}`;
-      document.getElementById("bookPreviewTitle").textContent = book.title;
-      document.getElementById("bookSummaryText").textContent = book.summary || "لا توجد نبذة متوفرة لهذا الكتاب.";
-
-      const img = document.getElementById("bookCoverImg");
-      if (book.image) {
-        img.src = book.image;
-        img.style.display = "block";
-      } else {
-        img.style.display = "none";
-      }
-    }
-
-    function openReturnModal() {
-      const select = document.getElementById("returnBookSelect");
-      select.innerHTML = "";
-      const borrowedBooks = books.filter(b => b.status === "borrowed");
-
-      if (borrowedBooks.length === 0) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "لا توجد كتب مستعارة حالياً";
-        select.appendChild(opt);
-        document.getElementById("returnSubmitBtn").disabled = true;
-      } else {
-        borrowedBooks.forEach(book => {
-          const opt = document.createElement("option");
-          opt.value = book.id;
-          opt.textContent = `[${book.id}] — ${book.title} (${book.category})`;
-          select.appendChild(opt);
-        });
-        document.getElementById("returnSubmitBtn").disabled = false;
-      }
-
-      document.getElementById("returnModal").classList.add("active");
-    }
-
-    function openStatusModal(filterType) {
-      const titleEl = document.getElementById("statusModalTitle");
-      const container = document.getElementById("statusListContainer");
-      container.innerHTML = "";
-
-      let list = books;
-      if (filterType === "available") {
-        titleEl.textContent = `الكتب المتاحة للاستعارة (${books.filter(b => b.status === "available").length})`;
-        list = books.filter(b => b.status === "available");
-      } else if (filterType === "borrowed") {
-        titleEl.textContent = `الكتب المستعارة حالياً (${books.filter(b => b.status === "borrowed").length})`;
-        list = books.filter(b => b.status === "borrowed");
-      } else {
-        titleEl.textContent = `إجمالي نسخ مكتبة إرث (${books.length})`;
-      }
-
-      if (list.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:18px; color:var(--ink-muted); font-weight:700;">لا توجد كتب في هذه القائمة حالياً.</div>`;
-      } else {
-        list.forEach(b => {
-          const row = document.createElement("div");
-          row.className = "borrowed-item";
-          const statusLabel = b.status === "available"
-            ? `<span style="color:var(--accent-emerald); font-weight:700;">متاح</span>`
-            : `<span style="color:var(--accent-amber); font-weight:700;">مستعار</span>`;
-          row.innerHTML = `
+        return `
+          <article class="book-card glass-card">
             <div>
-              <div style="font-weight:700;">[${b.id}] ${b.title}</div>
-              <div style="font-size:0.85rem; color:var(--ink-muted);">${b.category}</div>
+              <div class="book-header">
+                <span class="book-id">${b.id}</span>
+                <span class="status-badge ${statusClass}">${statusText}</span>
+              </div>
+              <h3 class="book-title">${b.title}</h3>
+              <div class="book-cat">${b.category}</div>
             </div>
-            <div>${statusLabel}</div>
-          `;
-          container.appendChild(row);
-        });
-      }
+            <div class="book-actions">
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
 
-      document.getElementById("statusModal").classList.add("active");
+    function openBorrowModal(preselectId) {
+      const select = document.getElementById("borrowBookSelect");
+      const availableBooks = books.filter(b => !b.borrowed);
+      if (availableBooks.length === 0) {
+        showToast("جميع الكتب مستعارة حالياً.");
+        return;
+      }
+      select.innerHTML = availableBooks
+        .map(b => `<option value="${b.id}" ${b.id === preselectId ? "selected" : ""}>[${b.id}] ${b.title} — ${b.category}</option>`)
+        .join("");
+
+      document.getElementById("borrowerName").value = "";
+      document.getElementById("borrowerPhone").value = "";
+      document.getElementById("borrowFeedback").value = "";
+      document.getElementById("borrowModal").classList.add("open");
+    }
+
+    function openReturnModal(preselectId) {
+      const select = document.getElementById("returnBookSelect");
+      const borrowedBooks = books.filter(b => b.borrowed);
+      if (borrowedBooks.length === 0) {
+        showToast("لا توجد كتب مستعارة لإرجاعها حالياً.");
+        return;
+      }
+      select.innerHTML = borrowedBooks
+        .map(b => `<option value="${b.id}" ${b.id === preselectId ? "selected" : ""}>[${b.id}] ${b.title} (${b.borrower || "مستعير"})</option>`)
+        .join("");
+
+      const selectedBook = borrowedBooks.find(b => b.id === select.value) || borrowedBooks[0];
+      document.getElementById("returnerName").value = selectedBook ? (selectedBook.borrower || "") : "";
+      document.getElementById("returnFeedback").value = "";
+      document.getElementById("returnModal").classList.add("open");
+    }
+
+    function openSuggestionModal() {
+      document.getElementById("suggestionName").value = "";
+      document.getElementById("suggestionPhone").value = "";
+      document.getElementById("suggestionText").value = "";
+      document.getElementById("suggestionModal").classList.add("open");
     }
 
     function closeModals() {
-      document.getElementById("borrowModal").classList.remove("active");
-      document.getElementById("returnModal").classList.remove("active");
-      document.getElementById("statusModal").classList.remove("active");
+      document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
     }
 
-    function appendDigit(digit) {
-      const input = document.getElementById("phoneInput");
-      if (input.value.length < 15) input.value += digit;
-    }
-    function deleteDigit() {
-      const input = document.getElementById("phoneInput");
-      input.value = input.value.slice(0, -1);
-    }
-    function clearPhone() {
-      document.getElementById("phoneInput").value = "";
+    function appendDigit(inputId, digit) {
+      const el = document.getElementById(inputId);
+      if (el.value.length < 15) el.value += digit;
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById("toastMsg");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 3600);
+    function backspacePhone(inputId) {
+      const el = document.getElementById(inputId);
+      el.value = el.value.slice(0, -1);
     }
 
-    async function sendToGoogleSheets(payload) {
-      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "YOUR_GOOGLE_SCRIPT_URL") return;
-      try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-      } catch (err) {
-        console.error("تعذر الإرسال إلى Google Sheets:", err);
-      }
+    function clearPhone(inputId) {
+      document.getElementById(inputId).value = "";
     }
 
-    async function submitBorrow(e) {
+    function sendToGoogleSheet(payload) {
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_SCRIPT_URL")) return;
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function submitBorrow(e) {
       e.preventDefault();
-      const bookId = document.getElementById("bookSelect").value;
-      const fullName = document.getElementById("fullNameInput").value.trim();
-      const phone = document.getElementById("phoneInput").value.trim();
+      const bookId = document.getElementById("borrowBookSelect").value;
+      const fullName = document.getElementById("borrowerName").value.trim();
+      const phone = document.getElementById("borrowerPhone").value.trim();
+      const feedback = document.getElementById("borrowFeedback").value.trim();
+
       const book = books.find(b => b.id === bookId);
+      if (!book) return;
 
-      if (!book || !fullName || !phone) return;
+      book.borrowed = true;
+      book.borrower = fullName;
+      book.phone = phone;
+      saveBooks();
+      renderBooks();
+      closeModals();
 
-      const btn = document.getElementById("borrowSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "جاري تسجيل الاستعارة...";
-
-      book.status = "borrowed";
-      saveAndRender();
-
-      await sendToGoogleSheets({
+      sendToGoogleSheet({
         action: "استعارة",
         category: book.category,
         bookId: book.id,
         bookTitle: book.title,
         fullName: fullName,
-        phone: phone
+        phone: phone,
+        feedback: feedback || "-"
       });
 
-      document.getElementById("borrowForm").reset();
-      btn.disabled = false;
-      btn.textContent = "تسجيل الاستعارة";
-      closeModals();
-      showToast(`تم تسجيل استعارة "${book.title}" بنجاح، قراءة ممتعة!`);
+      showToast("تم تسجيل استعارة الكتاب بنجاح");
     }
 
-    async function submitReturn(e) {
+    function submitReturn(e) {
       e.preventDefault();
       const bookId = document.getElementById("returnBookSelect").value;
-      const returnName = document.getElementById("returnNameInput").value.trim() || "قارئ";
-      const book = books.find(b => b.id === bookId);
+      const returnerName = document.getElementById("returnerName").value.trim();
+      const feedback = document.getElementById("returnFeedback").value.trim();
 
+      const book = books.find(b => b.id === bookId);
       if (!book) return;
 
-      const btn = document.getElementById("returnSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "جاري التحديث...";
+      const recordedName = returnerName || book.borrower || "غير مسجل";
+      const recordedPhone = book.phone || "-";
 
-      book.status = "available";
-      saveAndRender();
+      book.borrowed = false;
+      book.borrower = "";
+      book.phone = "";
+      saveBooks();
+      renderBooks();
+      closeModals();
 
-      await sendToGoogleSheets({
+      sendToGoogleSheet({
         action: "إرجاع",
         category: book.category,
         bookId: book.id,
         bookTitle: book.title,
-        fullName: returnName,
-        phone: "-"
+        fullName: recordedName,
+        phone: recordedPhone,
+        feedback: feedback || "-"
       });
 
-      document.getElementById("returnNameInput").value = "";
-      btn.disabled = false;
-      btn.textContent = "تأكيد إرجاع الكتاب";
-      closeModals();
-      showToast(`شكراً لك! تم إرجاع كتاب "${book.title}" للمكتبة.`);
+      showToast("تم تسجيل إرجاع الكتاب بنجاح");
     }
 
-    saveAndRender();
+    function submitSuggestion(e) {
+      e.preventDefault();
+      const fullName = document.getElementById("suggestionName").value.trim() || "زائر";
+      const phone = document.getElementById("suggestionPhone").value.trim() || "-";
+      const feedback = document.getElementById("suggestionText").value.trim();
+
+      if (!feedback) return;
+
+      closeModals();
+      sendToGoogleSheet({
+        action: "اقتراح عام",
+        category: "اقتراحات عامة",
+        bookId: "-",
+        bookTitle: "-",
+        fullName: fullName,
+        phone: phone,
+        feedback: feedback
+      });
+
+      showToast("شكراً لك، تم إرسال اقتراحك بنجاح");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    window.addEventListener("click", function (e) {
+      if (e.target.classList.contains("modal-backdrop")) closeModals();
+    });
+
+    renderBooks();
   </script>
 </body>
 </html>
