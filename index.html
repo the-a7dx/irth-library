@@ -2,73 +2,1280 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>خل المطعم ينفعك</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>مكتبة إرث — المعرفة إرث والقراءة حياة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-1: #f7f1e8;
+      --bg-2: #efe4d4;
+      --bg-3: #e6d6bf;
+      --ink: #2b190e;
+      --ink-soft: #6b5039;
+      --brown: #4a2c18;
+      --brown-mid: #6e4529;
+      --gold: #b58038;
+      --gold-light: rgba(181, 128, 56, 0.14);
+      --ok: #15803d;
+      --ok-bg: rgba(21, 128, 61, 0.11);
+      --busy: #b91c1c;
+      --busy-bg: rgba(185, 28, 28, 0.11);
+      --surface: rgba(255, 252, 247, 0.74);
+      --surface-strong: rgba(255, 253, 250, 0.96);
+      --border: rgba(110, 69, 41, 0.18);
+      --shine: rgba(255, 255, 255, 0.85);
+      --shadow-sm: 0 6px 20px rgba(74, 44, 24, 0.06);
+      --shadow-md: 0 14px 34px rgba(74, 44, 24, 0.10);
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(212, 165, 106, 0.24), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(139, 90, 43, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(181, 128, 56, 0.16), transparent 46%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2) 52%, var(--bg-3));
+      color: var(--ink);
+      padding: 22px 16px 48px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--shine), var(--shadow-sm);
+      border-radius: 24px;
+    }
+
+    .icon-glass {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(242, 227, 204, 0.45));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: inset 0 1px 0 #fff, 0 5px 14px rgba(74, 44, 24, 0.10);
+      color: var(--brown);
+      flex-shrink: 0;
+    }
+
+    .icon-glass svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* الهيدر العلوي */
+    .hero-header {
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-emblem {
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 60%, #020617 100%);
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      color: #f8fafc;
-      padding: 1.5rem;
-      overflow: hidden;
+      background: linear-gradient(145deg, var(--brown-mid), var(--brown));
+      color: #fdf6ea;
+      box-shadow: 0 10px 22px rgba(74, 44, 24, 0.22);
+      flex-shrink: 0;
     }
 
-    .card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+    .brand-emblem svg {
+      width: 30px;
+      height: 30px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .brand-titles h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-titles .motto {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-titles .motto::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(235, 217, 191, 0.52));
+      box-shadow: inset 0 1px 0 #fff, 0 5px 15px rgba(74, 44, 24, 0.08);
+      color: var(--brown);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, var(--brown-mid), var(--brown));
+      border-color: rgba(235, 198, 145, 0.55);
+      color: #fffaf2;
+      box-shadow: 0 8px 20px rgba(74, 44, 24, 0.22);
+    }
+
+    /* الإحصائيات الثلاث */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .stat-box strong {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--brown);
+      line-height: 1.2;
+    }
+
+    /* لوحة الأقسام والبحث */
+    .explorer-panel {
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .explorer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .explorer-head h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--brown);
+    }
+
+    .search-field {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .search-field input {
+      width: 100%;
+      padding: 10px 38px 10px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--ink);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-field svg {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      stroke: var(--brown-mid);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* شبكة الأقسام المنظمة (6 أقسام متوازنة) */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .cat-card {
+      padding: 16px 15px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.58);
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-card:hover {
+      background: rgba(255, 255, 255, 0.84);
+      transform: translateY(-2px);
+    }
+
+    .cat-card.active {
+      background: linear-gradient(145deg, var(--brown-mid), var(--brown));
+      border-color: var(--brown);
+      color: #fffaf2;
+      box-shadow: 0 10px 22px rgba(74, 44, 24, 0.2);
+    }
+
+    .cat-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: var(--brown);
+      white-space: nowrap;
+    }
+
+    .cat-card.active .cat-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fffaf2;
+    }
+
+    .cat-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .cat-sub {
+      font-size: 0.79rem;
+      opacity: 0.8;
+    }
+
+    /* منطقة عرض الكتب — مخفية افتراضياً ولا تظهر إلا عند اختيار قسم أو البحث */
+    .books-drawer {
+      display: none;
+      margin-bottom: 22px;
+      animation: fadeSlide 0.24s ease;
+    }
+
+    .books-drawer.visible {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-bar {
+      padding: 14px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--brown);
+    }
+
+    .hide-btn {
+      padding: 7px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--brown);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+    }
+
+    .book-item {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .book-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .book-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--gold-light);
+      color: var(--brown);
+    }
+
+    .book-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .book-status.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .book-status.busy {
+      background: var(--busy-bg);
+      color: var(--busy);
+    }
+
+    .book-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .book-cat-label {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    .book-cta {
+      width: 100%;
+      padding: 10px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(232, 212, 184, 0.55));
+      color: var(--brown);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .book-cta.borrow {
+      background: linear-gradient(145deg, var(--brown-mid), var(--brown));
+      color: #fffaf2;
+    }
+
+    /* التذييل السفلي */
+    .footer-bar {
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-text {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* النوافذ المنبثقة */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 25, 14, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
       border-radius: 24px;
-      padding: 3rem 4rem;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-      text-align: center;
-      animation: fadeIn 0.8s ease-out;
+      background: var(--surface-strong);
+      border: 1px solid #fff;
+      box-shadow: var(--shadow-md);
     }
 
-    h1 {
-      font-size: clamp(2rem, 6vw, 4.5rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.3;
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.98);
+    .modal-head h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--brown);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--brown);
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 7px;
+      direction: ltr;
+    }
+
+    .key {
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #faf5ee;
+      color: var(--brown);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(145deg, var(--brown-mid), var(--brown));
+      color: #fffaf2;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--brown);
+      color: #fffaf2;
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
     }
 
-    @media (max-width: 480px) {
-      .card {
-        padding: 2.25rem 2rem;
+    @media (max-width: 640px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+      .categories-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-header,
+      .footer-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .brand-block {
+        flex-direction: column;
+      }
+      .brand-titles .motto {
+        justify-content: center;
+      }
+      .top-actions {
+        justify-content: center;
+      }
+      .search-field {
+        max-width: 100%;
       }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>خل المطعم ينفعك</h1>
-  </main>
+  <div class="container">
+    <!-- الهيدر العلوي -->
+    <header class="hero-header glass">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1>مكتبة إرث</h1>
+          <p class="motto">المعرفة إرث والقراءة حياة</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-primary" onclick="openBorrow()">
+          <span class="icon-glass" style="width:32px;height:32px;border-radius:10px;color:#4a2c18;">
+            <svg viewBox="0 0 24 24" style="width:17px;height:17px;">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+          </span>
+          <span>استعارة كتاب</span>
+        </button>
+
+        <button type="button" class="btn" onclick="openReturn()">
+          <span class="icon-glass" style="width:32px;height:32px;border-radius:10px;">
+            <svg viewBox="0 0 24 24" style="width:17px;height:17px;">
+              <polyline points="9 14 4 9 9 4"></polyline>
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+            </svg>
+          </span>
+          <span>إرجاع كتاب مستعار</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- بطاقات الإحصائيات الثلاث -->
+    <section class="stats-row">
+      <div class="stat-box glass">
+        <div>
+          <span>إجمالي الكتب</span>
+          <strong id="totalBooks">0</strong>
+        </div>
+        <div class="icon-glass" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-box glass">
+        <div>
+          <span>الكتب المتاحة</span>
+          <strong id="availableBooks" style="color:var(--ok);">0</strong>
+        </div>
+        <div class="icon-glass" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-box glass">
+        <div>
+          <span>الكتب المستعارة</span>
+          <strong id="borrowedBooks" style="color:var(--busy);">0</strong>
+        </div>
+        <div class="icon-glass" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- لوحة الأقسام والبحث -->
+    <section class="explorer-panel glass">
+      <div class="explorer-head">
+        <h2>اختر القسم لعرض الكتب</h2>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="q" placeholder="بحث سريع باسم الكتاب أو رقمه..." oninput="handleSearch()" />
+        </div>
+      </div>
+
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </section>
+
+    <!-- قائمة الكتب (مخفية افتراضياً ولا تظهر إلا عند اختيار قسم أو البحث) -->
+    <section class="books-drawer" id="booksDrawer">
+      <div class="drawer-bar glass">
+        <div class="drawer-title" id="drawerTitle">كتب القسم</div>
+        <button type="button" class="hide-btn" onclick="hideBooks()">إخفاء الكتب ✕</button>
+      </div>
+      <div class="books-grid" id="grid"></div>
+    </section>
+
+    <!-- الشريط السفلي مع زر الاقتراحات العامة -->
+    <footer class="footer-bar glass">
+      <div class="footer-text">مكتبة إرث — المعرفة إرث والقراءة حياة</div>
+      <button type="button" class="btn" onclick="openSuggestion()">
+        <span class="icon-glass" style="width:32px;height:32px;border-radius:10px;">
+          <svg viewBox="0 0 24 24" style="width:17px;height:17px;">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </span>
+        <span>اقتراحات عامة</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- نافذة الاستعارة -->
+  <div class="modal" id="borrowModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="icon-glass" style="width:38px;height:38px;border-radius:12px;">
+            <svg viewBox="0 0 24 24" style="width:19px;height:19px;">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <h3>استعارة كتاب</h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeAll()">✕</button>
+      </div>
+      <form onsubmit="handleBorrow(event)">
+        <div class="field">
+          <label for="bBook">الكتاب المتاح</label>
+          <select id="bBook" required></select>
+        </div>
+        <div class="field">
+          <label for="bName">الاسم الكامل</label>
+          <input type="text" id="bName" placeholder="اكتب اسمك الكريم" required />
+        </div>
+        <div class="field">
+          <label for="bPhone">رقم الهاتف</label>
+          <input type="tel" id="bPhone" placeholder="رقم الهاتف" required />
+          <div class="keypad">
+            <button type="button" class="key" onclick="addNum('bPhone','1')">1</button>
+            <button type="button" class="key" onclick="addNum('bPhone','2')">2</button>
+            <button type="button" class="key" onclick="addNum('bPhone','3')">3</button>
+            <button type="button" class="key" onclick="addNum('bPhone','4')">4</button>
+            <button type="button" class="key" onclick="addNum('bPhone','5')">5</button>
+            <button type="button" class="key" onclick="addNum('bPhone','6')">6</button>
+            <button type="button" class="key" onclick="addNum('bPhone','7')">7</button>
+            <button type="button" class="key" onclick="addNum('bPhone','8')">8</button>
+            <button type="button" class="key" onclick="addNum('bPhone','9')">9</button>
+            <button type="button" class="key" onclick="clrNum('bPhone')">مسح</button>
+            <button type="button" class="key" onclick="addNum('bPhone','0')">0</button>
+            <button type="button" class="key" onclick="delNum('bPhone')">⌫</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bFeedback">ملاحظات / فيدباك عن الكتاب أو الخدمات</label>
+          <textarea id="bFeedback" placeholder="ملاحظاتك أو تقييمك للكتاب أو الخدمات (اختياري)"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">تأكيد الاستعارة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة الإرجاع -->
+  <div class="modal" id="returnModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="icon-glass" style="width:38px;height:38px;border-radius:12px;">
+            <svg viewBox="0 0 24 24" style="width:19px;height:19px;">
+              <polyline points="9 14 4 9 9 4"></polyline>
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+            </svg>
+          </div>
+          <h3>إرجاع كتاب مستعار</h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeAll()">✕</button>
+      </div>
+      <form onsubmit="handleReturn(event)">
+        <div class="field">
+          <label for="rBook">الكتاب المستعار</label>
+          <select id="rBook" required></select>
+        </div>
+        <div class="field">
+          <label for="rName">اسم المُرجِع (اختياري)</label>
+          <input type="text" id="rName" placeholder="الاسم" />
+        </div>
+        <div class="field">
+          <label for="rFeedback">ملاحظات / فيدباك عن الكتاب أو الخدمات</label>
+          <textarea id="rFeedback" placeholder="كيف وجدت الكتاب أو الخدمات بعد القراءة؟ (اختياري)"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">تأكيد الإرجاع</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة الاقتراحات العامة -->
+  <div class="modal" id="suggestModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="icon-glass" style="width:38px;height:38px;border-radius:12px;">
+            <svg viewBox="0 0 24 24" style="width:19px;height:19px;">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h3>اقتراحات عامة</h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeAll()">✕</button>
+      </div>
+      <form onsubmit="handleSuggestion(event)">
+        <div class="field">
+          <label for="sName">الاسم (اختياري)</label>
+          <input type="text" id="sName" placeholder="الاسم" />
+        </div>
+        <div class="field">
+          <label for="sPhone">رقم الهاتف (اختياري)</label>
+          <input type="tel" id="sPhone" placeholder="رقم الهاتف" />
+        </div>
+        <div class="field">
+          <label for="sText">ملاحظات / اقتراحات عامة</label>
+          <textarea id="sText" placeholder="اكتب اقتراحك أو ملاحظتك للمكتبة..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">إرسال الاقتراح</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9fWFIMzen5iRy3dtNFhLk7IFZhEnW3ACoC9FmjO6DtnYE-V_TX7fe0IrI6U3vgsJE/exec";
+
+    // الأقسام المعتمدة بعد التوسعة وإضافة قسم "كتب عامه"
+    const CATEGORIES = [
+      { name: "الكتب الدينية", desc: "عقيدة، سيرة، رقائق، وتدبر" },
+      { name: "تطوير الذات والمال", desc: "عادات، مهارات، قيادة، وثقافة مالية" },
+      { name: "الفكر والتاريخ", desc: "عمران، حضارة، قضايا فكرية، وتاريخ" },
+      { name: "الروايات", desc: "روايات عربية وعالمية وأدبية" },
+      { name: "القصص", desc: "مجموعات قصصية، حكايات، وأدب قصير" },
+      { name: "كتب عامه", desc: "الكتب التي لا تقع ضمن تصنيف محدد أو بلا قسم" }
+    ];
+
+    // قائمة الكتب المحللة والمرتبة حسب الأقسام الجديدة + كتب بلا قسم يتم توجيهها تلقائياً إلى "كتب عامه"
+    const RAW_BOOKS = [
+      // 1. الكتب الدينية (18)
+      { id: "R-01", title: "الرحيق المختوم", category: "الكتب الدينية" },
+      { id: "R-02", title: "الداء والدواء", category: "الكتب الدينية" },
+      { id: "R-03", title: "الفوائد", category: "الكتب الدينية" },
+      { id: "R-04", title: "لأنك الله", category: "الكتب الدينية" },
+      { id: "R-05", title: "فاتتني صلاة", category: "الكتب الدينية" },
+      { id: "R-06", title: "رقائق القرآن", category: "الكتب الدينية" },
+      { id: "R-07", title: "النبأ العظيم", category: "الكتب الدينية" },
+      { id: "R-08", title: "صور من حياة الصحابة", category: "الكتب الدينية" },
+      { id: "R-09", title: "مع النبي", category: "الكتب الدينية" },
+      { id: "R-10", title: "على خطى الحبيب", category: "الكتب الدينية" },
+      { id: "R-11", title: "رسائل من القرآن", category: "الكتب الدينية" },
+      { id: "R-12", title: "رسائل من النبي", category: "الكتب الدينية" },
+      { id: "R-13", title: "تذوق العبادات", category: "الكتب الدينية" },
+      { id: "R-14", title: "مدارج السالكين (مختصر)", category: "الكتب الدينية" },
+      { id: "R-15", title: "صيد الخاطر", category: "الكتب الدينية" },
+      { id: "R-16", title: "أول مرة أتدبر القرآن", category: "الكتب الدينية" },
+      { id: "R-17", title: "إلى الجيل الصاعد", category: "الكتب الدينية" },
+      { id: "R-18", title: "حديث الصباح", category: "الكتب الدينية" },
+
+      // 2. تطوير الذات والمال (11 — بعد فصلها عن الكتب الثقافية)
+      { id: "D-01", title: "العادات الذرية", category: "تطوير الذات والمال" },
+      { id: "D-02", title: "فن اللامبالاة", category: "تطوير الذات والمال" },
+      { id: "D-03", title: "الأب الغني والأب الفقير", category: "تطوير الذات والمال" },
+      { id: "D-04", title: "سيكولوجية المال", category: "تطوير الذات والمال" },
+      { id: "D-05", title: "قوة العادات", category: "تطوير الذات والمال" },
+      { id: "D-06", title: "التفكير السريع والبطيء", category: "تطوير الذات والمال" },
+      { id: "D-07", title: "كيف تكسب الأصدقاء وتؤثر في الناس", category: "تطوير الذات والمال" },
+      { id: "D-08", title: "محاط بالحمقى", category: "تطوير الذات والمال" },
+      { id: "D-09", title: "الذكاء العاطفي", category: "تطوير الذات والمال" },
+      { id: "D-10", title: "ابدأ باللماذا", category: "تطوير الذات والمال" },
+      { id: "D-11", title: "العمل العميق", category: "تطوير الذات والمال" },
+
+      // 3. الفكر والتاريخ (5)
+      { id: "H-01", title: "مقدمة ابن خلدون (مختارات)", category: "الفكر والتاريخ" },
+      { id: "H-02", title: "شروط النهضة", category: "الفكر والتاريخ" },
+      { id: "H-03", title: "مشكلة الأفكار في العالم الإسلامي", category: "الفكر والتاريخ" },
+      { id: "H-04", title: "تاريخ القراءة", category: "الفكر والتاريخ" },
+      { id: "H-05", title: "عمان عبر التاريخ (مختارات)", category: "الفكر والتاريخ" },
+
+      // 4. الروايات (22)
+      { id: "N-01", title: "أرض زيكولا", category: "الروايات" },
+      { id: "N-02", title: "أماريتا", category: "الروايات" },
+      { id: "N-03", title: "في قلبي أنثى عبرية", category: "الروايات" },
+      { id: "N-04", title: "خولة", category: "الروايات" },
+      { id: "N-05", title: "يوتوبيا", category: "الروايات" },
+      { id: "N-06", title: "البؤساء", category: "الروايات" },
+      { id: "N-07", title: "الجريمة والعقاب", category: "الروايات" },
+      { id: "N-08", title: "الخيميائي", category: "الروايات" },
+      { id: "N-09", title: "عداء الطائرة الورقية", category: "الروايات" },
+      { id: "N-10", title: "ألف شمس ساطعة", category: "الروايات" },
+      { id: "N-11", title: "ساق البامبو", category: "الروايات" },
+      { id: "N-12", title: "قواعد العشق الأربعون", category: "الروايات" },
+      { id: "N-13", title: "ثلاثية غرناطة", category: "الروايات" },
+      { id: "N-14", title: "عزازيل", category: "الروايات" },
+      { id: "N-15", title: "1984", category: "الروايات" },
+      { id: "N-16", title: "مزرعة الحيوان", category: "الروايات" },
+      { id: "N-17", title: "الطنطورية", category: "الروايات" },
+      { id: "N-18", title: "أولاد حارتنا", category: "الروايات" },
+      { id: "N-19", title: "سيدات القمر", category: "الروايات" },
+      { id: "N-20", title: "نبض", category: "الروايات" },
+      { id: "N-21", title: "الأمير الصغير", category: "الروايات" },
+      { id: "N-22", title: "الشيخ والبحر", category: "الروايات" },
+
+      // 5. القصص (13)
+      { id: "S-01", title: "كليلة ودمنة", category: "القصص" },
+      { id: "S-02", title: "النظرات (مختارات قصصية)", category: "القصص" },
+      { id: "S-03", title: "العبرات", category: "القصص" },
+      { id: "S-04", title: "أرني أنظر إليك", category: "القصص" },
+      { id: "S-05", title: "ما وراء الطبيعة (مختارات)", category: "القصص" },
+      { id: "S-06", title: "ألف ليلة وليلة (مختارات)", category: "القصص" },
+      { id: "S-07", title: "قصص العرب", category: "القصص" },
+      { id: "S-08", title: "رجال في الشمس", category: "القصص" },
+      { id: "S-09", title: "عائد إلى حيفا", category: "القصص" },
+      { id: "S-10", title: "النبي", category: "القصص" },
+      { id: "S-11", title: "الأجنحة المتكسرة", category: "القصص" },
+      { id: "S-12", title: "حكايات من التراث العماني", category: "القصص" },
+      { id: "S-13", title: "مجموعة قصصية قصيرة", category: "القصص" },
+
+      // 6. كتب عامه (الكتب التي بدون قسم أو غير مصنفة بوضوح)
+      { id: "G-01", title: "عقدك النفسية سجنك الأبدي", category: "" },
+      { id: "G-02", title: "نظرية الفستق", category: "" },
+      { id: "G-03", title: "الرجال من المريخ والنساء من الزهرة", category: "" },
+      { id: "G-04", title: "لا بطل يولد", category: "" },
+      { id: "G-05", title: "حديث المساء", category: "" }
+    ];
+
+    const VALID_NAMES = CATEGORIES.map(c => c.name);
+
+    // تحليل وتصنيف الكتب: أي كتاب بدون قسم أو بقسم غير موجود يذهب مباشرة إلى "كتب عامه"
+    function analyzeAndAssignCategory(book) {
+      const rawCat = (book.category || "").trim();
+      if (rawCat && VALID_NAMES.includes(rawCat)) {
+        return rawCat;
+      }
+      return "كتب عامه";
+    }
+
+    const KEY = "irth_library_v3_6cats";
+    let selectedCategory = null; // مخفي افتراضياً حتى يتم اختيار قسم أو البحث
+    let items = load();
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) {
+            return parsed.map(b => ({ ...b, category: analyzeAndAssignCategory(b) }));
+          }
+        }
+      } catch (e) {}
+      return RAW_BOOKS.map(b => ({
+        ...b,
+        category: analyzeAndAssignCategory(b),
+        borrowed: false,
+        borrower: "",
+        phone: ""
+      }));
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function updateStats() {
+      const total = items.length;
+      const borrowed = items.filter(b => b.borrowed).length;
+      const available = total - borrowed;
+      document.getElementById("totalBooks").textContent = total;
+      document.getElementById("availableBooks").textContent = available;
+      document.getElementById("borrowedBooks").textContent = borrowed;
+    }
+
+    function renderCategoryCards() {
+      const container = document.getElementById("categoriesGrid");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const catBooks = items.filter(b => b.category === cat.name);
+        const availCount = catBooks.filter(b => !b.borrowed).length;
+        const isActive = selectedCategory === cat.name;
+        return `
+          <button type="button" class="cat-card ${isActive ? "active" : ""}" onclick="toggleCategory('${cat.name}')">
+            <div class="cat-card-top">
+              <span class="cat-name">${cat.name}</span>
+              <span class="cat-count">${catBooks.length} كتاب</span>
+            </div>
+            <div class="cat-sub">${cat.desc} · متاح: ${availCount}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleCategory(catName) {
+      document.getElementById("q").value = "";
+      if (selectedCategory === catName) {
+        hideBooks();
+        return;
+      }
+      selectedCategory = catName;
+      renderAll();
+    }
+
+    function hideBooks() {
+      selectedCategory = null;
+      document.getElementById("q").value = "";
+      document.getElementById("booksDrawer").classList.remove("visible");
+      renderCategoryCards();
+    }
+
+    function handleSearch() {
+      const q = (document.getElementById("q").value || "").trim();
+      if (!q && !selectedCategory) {
+        document.getElementById("booksDrawer").classList.remove("visible");
+        return;
+      }
+      renderBooksDrawer();
+    }
+
+    function renderBooksDrawer() {
+      const drawer = document.getElementById("booksDrawer");
+      const grid = document.getElementById("grid");
+      const titleEl = document.getElementById("drawerTitle");
+      const q = (document.getElementById("q").value || "").trim().toLowerCase();
+
+      if (!selectedCategory && !q) {
+        drawer.classList.remove("visible");
+        return;
+      }
+
+      drawer.classList.add("visible");
+      titleEl.textContent = q
+        ? `نتائج البحث عن "${q}"`
+        : `قسم: ${selectedCategory}`;
+
+      const list = items.filter(b => {
+        const matchCat = q ? true : b.category === selectedCategory;
+        const matchQ = !q || b.title.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || b.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="book-item glass" style="grid-column:1/-1;text-align:center;color:var(--ink-soft);">لا توجد كتب مطابقة لبحثك.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(b => `
+        <article class="book-item glass">
+          <div>
+            <div class="book-meta">
+              <span class="book-code">${b.id}</span>
+              <span class="book-status ${b.borrowed ? "busy" : "ok"}">${b.borrowed ? "مستعار" : "متاح"}</span>
+            </div>
+            <h3 class="book-name">${b.title}</h3>
+            <div class="book-cat-label">${b.category}</div>
+          </div>
+          <button type="button" class="book-cta ${b.borrowed ? "" : "borrow"}" onclick="${b.borrowed ? `openReturn('${b.id}')` : `openBorrow('${b.id}')`}">
+            ${b.borrowed ? "إرجاع الكتاب" : "استعارة الكتاب"}
+          </button>
+        </article>
+      `).join("");
+    }
+
+    function renderAll() {
+      updateStats();
+      renderCategoryCards();
+      renderBooksDrawer();
+    }
+
+    function openBorrow(preId) {
+      const avail = items.filter(b => !b.borrowed);
+      if (!avail.length) return toast("جميع الكتب مستعارة حالياً");
+      document.getElementById("bBook").innerHTML = avail
+        .map(b => `<option value="${b.id}" ${b.id === preId ? "selected" : ""}>[${b.id}] ${b.title} — ${b.category}</option>`)
+        .join("");
+      document.getElementById("bName").value = "";
+      document.getElementById("bPhone").value = "";
+      document.getElementById("bFeedback").value = "";
+      document.getElementById("borrowModal").classList.add("show");
+    }
+
+    function openReturn(preId) {
+      const bor = items.filter(b => b.borrowed);
+      if (!bor.length) return toast("لا توجد كتب مستعارة حالياً");
+      const sel = document.getElementById("rBook");
+      sel.innerHTML = bor
+        .map(b => `<option value="${b.id}" ${b.id === preId ? "selected" : ""}>[${b.id}] ${b.title} (${b.borrower || "مستعير"})</option>`)
+        .join("");
+      const chosen = bor.find(b => b.id === sel.value) || bor[0];
+      document.getElementById("rName").value = chosen ? (chosen.borrower || "") : "";
+      document.getElementById("rFeedback").value = "";
+      document.getElementById("returnModal").classList.add("show");
+    }
+
+    function openSuggestion() {
+      document.getElementById("sName").value = "";
+      document.getElementById("sPhone").value = "";
+      document.getElementById("sText").value = "";
+      document.getElementById("suggestModal").classList.add("show");
+    }
+
+    function closeAll() {
+      document.querySelectorAll(".modal").forEach(m => m.classList.remove("show"));
+    }
+
+    function addNum(id, d) {
+      const el = document.getElementById(id);
+      if (el.value.length < 15) el.value += d;
+    }
+
+    function delNum(id) {
+      const el = document.getElementById(id);
+      el.value = el.value.slice(0, -1);
+    }
+
+    function clrNum(id) {
+      document.getElementById(id).value = "";
+    }
+
+    function postLog(payload) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function handleBorrow(e) {
+      e.preventDefault();
+      const id = document.getElementById("bBook").value;
+      const name = document.getElementById("bName").value.trim();
+      const phone = document.getElementById("bPhone").value.trim();
+      const feedback = document.getElementById("bFeedback").value.trim();
+      const book = items.find(b => b.id === id);
+      if (!book) return;
+
+      book.borrowed = true;
+      book.borrower = name;
+      book.phone = phone;
+      save();
+      renderAll();
+      closeAll();
+
+      postLog({
+        action: "استعارة",
+        category: book.category,
+        bookId: book.id,
+        bookTitle: book.title,
+        fullName: name,
+        phone: phone,
+        feedback: feedback || "-"
+      });
+      toast("تم تسجيل الاستعارة بنجاح");
+    }
+
+    function handleReturn(e) {
+      e.preventDefault();
+      const id = document.getElementById("rBook").value;
+      const name = document.getElementById("rName").value.trim();
+      const feedback = document.getElementById("rFeedback").value.trim();
+      const book = items.find(b => b.id === id);
+      if (!book) return;
+
+      const finalName = name || book.borrower || "غير مسجل";
+      const finalPhone = book.phone || "-";
+      book.borrowed = false;
+      book.borrower = "";
+      book.phone = "";
+      save();
+      renderAll();
+      closeAll();
+
+      postLog({
+        action: "إرجاع",
+        category: book.category,
+        bookId: book.id,
+        bookTitle: book.title,
+        fullName: finalName,
+        phone: finalPhone,
+        feedback: feedback || "-"
+      });
+      toast("تم تسجيل الإرجاع بنجاح");
+    }
+
+    function handleSuggestion(e) {
+      e.preventDefault();
+      const name = document.getElementById("sName").value.trim() || "زائر";
+      const phone = document.getElementById("sPhone").value.trim() || "-";
+      const feedback = document.getElementById("sText").value.trim();
+      if (!feedback) return;
+
+      closeAll();
+      postLog({
+        action: "اقتراح عام",
+        category: "اقتراحات عامة",
+        bookId: "-",
+        bookTitle: "-",
+        fullName: name,
+        phone: phone,
+        feedback: feedback
+      });
+      toast("تم إرسال اقتراحك بنجاح");
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    window.addEventListener("click", e => {
+      if (e.target.classList.contains("modal")) closeAll();
+    });
+
+    renderAll();
+  </script>
 </body>
 </html>
