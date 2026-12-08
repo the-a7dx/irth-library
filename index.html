@@ -1264,18 +1264,3 @@
       toast("تم إرسال اقتراحك بنجاح");
     }
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3000);
-    }
-
-    window.addEventListener("click", e => {
-      if (e.target.classList.contains("modal")) closeAll();
-    });
-
-    renderAll();
-  </script>
-</body>
-</html>
