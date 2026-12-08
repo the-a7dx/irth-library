@@ -53,7 +53,7 @@
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
     }
 
@@ -92,7 +92,7 @@
       stroke-linejoin: round;
     }
 
-    /* الهيدر الاحترافي الهادئ */
+    /* الهيدر العلوي */
     .hero-header {
       padding: 26px 28px;
       margin-bottom: 20px;
@@ -192,7 +192,7 @@
       box-shadow: 0 8px 20px rgba(74, 44, 24, 0.22);
     }
 
-    /* شريط الإحصائيات المدمج */
+    /* الإحصائيات الثلاث */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -222,7 +222,7 @@
       line-height: 1.2;
     }
 
-    /* قسم اختيار التصنيف والبحث المنظم */
+    /* لوحة الأقسام والبحث */
     .explorer-panel {
       padding: 22px;
       margin-bottom: 22px;
@@ -272,15 +272,15 @@
       stroke-width: 2;
     }
 
-    /* بطاقات الأقسام الأربعة */
+    /* شبكة الأقسام المنظمة (6 أقسام متوازنة) */
     .categories-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
     .cat-card {
-      padding: 16px 14px;
+      padding: 16px 15px;
       border-radius: 18px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.58);
@@ -290,11 +290,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .cat-card:hover {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       transform: translateY(-2px);
     }
 
@@ -309,15 +309,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .cat-count {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
       background: var(--gold-light);
       color: var(--brown);
+      white-space: nowrap;
     }
 
     .cat-card.active .cat-count {
@@ -331,11 +333,11 @@
     }
 
     .cat-sub {
-      font-size: 0.8rem;
-      opacity: 0.78;
+      font-size: 0.79rem;
+      opacity: 0.8;
     }
 
-    /* منطقة عرض الكتب — مخفية افتراضياً وتظهر فقط عند اختيار قسم أو البحث */
+    /* منطقة عرض الكتب — مخفية افتراضياً ولا تظهر إلا عند اختيار قسم أو البحث */
     .books-drawer {
       display: none;
       margin-bottom: 22px;
@@ -455,7 +457,7 @@
       color: #fffaf2;
     }
 
-    /* التذييل السفلي مع زر الاقتراحات العامة */
+    /* التذييل السفلي */
     .footer-bar {
       padding: 18px 22px;
       display: flex;
@@ -607,7 +609,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .categories-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -615,6 +617,9 @@
 
     @media (max-width: 640px) {
       .stats-row {
+        grid-template-columns: 1fr;
+      }
+      .categories-grid {
         grid-template-columns: 1fr;
       }
       .hero-header,
@@ -640,7 +645,7 @@
 </head>
 <body>
   <div class="container">
-    <!-- الهيدر العلوي: مكتبة إرث بخط عربي جميل + الشعار الصغير تحتها + أزرار الاستعارة والإرجاع -->
+    <!-- الهيدر العلوي -->
     <header class="hero-header glass">
       <div class="brand-block">
         <div class="brand-emblem" aria-hidden="true">
@@ -720,10 +725,10 @@
       </div>
     </section>
 
-    <!-- لوحة الأقسام والبحث النظيفة -->
+    <!-- لوحة الأقسام والبحث -->
     <section class="explorer-panel glass">
       <div class="explorer-head">
-        <h2>اختر القسم لتصفح الكتب</h2>
+        <h2>اختر القسم لعرض الكتب</h2>
         <div class="search-field">
           <svg viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8"></circle>
@@ -880,9 +885,19 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9fWFIMzen5iRy3dtNFhLk7IFZhEnW3ACoC9FmjO6DtnYE-V_TX7fe0IrI6U3vgsJE/exec";
 
-    // قائمة الـ 74 كتاباً بعد مراجعة وتصحيح الأقسام (تطوير الذات والفكر والمال ضمن الكتب الثقافية، والروايات الأدبية ضمن الروايات، والقصص القصيرة والحكايات ضمن القصص)
+    // الأقسام المعتمدة بعد التوسعة وإضافة قسم "كتب عامه"
+    const CATEGORIES = [
+      { name: "الكتب الدينية", desc: "عقيدة، سيرة، رقائق، وتدبر" },
+      { name: "تطوير الذات والمال", desc: "عادات، مهارات، قيادة، وثقافة مالية" },
+      { name: "الفكر والتاريخ", desc: "عمران، حضارة، قضايا فكرية، وتاريخ" },
+      { name: "الروايات", desc: "روايات عربية وعالمية وأدبية" },
+      { name: "القصص", desc: "مجموعات قصصية، حكايات، وأدب قصير" },
+      { name: "كتب عامه", desc: "الكتب التي لا تقع ضمن تصنيف محدد أو بلا قسم" }
+    ];
+
+    // قائمة الكتب المحللة والمرتبة حسب الأقسام الجديدة + كتب بلا قسم يتم توجيهها تلقائياً إلى "كتب عامه"
     const RAW_BOOKS = [
-      // الكتب الدينية (18)
+      // 1. الكتب الدينية (18)
       { id: "R-01", title: "الرحيق المختوم", category: "الكتب الدينية" },
       { id: "R-02", title: "الداء والدواء", category: "الكتب الدينية" },
       { id: "R-03", title: "الفوائد", category: "الكتب الدينية" },
@@ -902,30 +917,27 @@
       { id: "R-17", title: "إلى الجيل الصاعد", category: "الكتب الدينية" },
       { id: "R-18", title: "حديث الصباح", category: "الكتب الدينية" },
 
-      // الكتب الثقافية (21 — شاملة الفكر والتاريخ وتطوير الذات بعد ضبط التصنيف)
-      { id: "C-01", title: "العادات الذرية", category: "الكتب الثقافية" },
-      { id: "C-02", title: "فن اللامبالاة", category: "الكتب الثقافية" },
-      { id: "C-03", title: "الأب الغني والأب الفقير", category: "الكتب الثقافية" },
-      { id: "C-04", title: "سيكولوجية المال", category: "الكتب الثقافية" },
-      { id: "C-05", title: "قوة العادات", category: "الكتب الثقافية" },
-      { id: "C-06", title: "التفكير السريع والبطيء", category: "الكتب الثقافية" },
-      { id: "C-07", title: "كيف تكسب الأصدقاء وتؤثر في الناس", category: "الكتب الثقافية" },
-      { id: "C-08", title: "محاط بالحمقى", category: "الكتب الثقافية" },
-      { id: "C-09", title: "عقدك النفسية سجنك الأبدي", category: "الكتب الثقافية" },
-      { id: "C-10", title: "نظرية الفستق", category: "الكتب الثقافية" },
-      { id: "C-11", title: "مقدمة ابن خلدون (مختارات)", category: "الكتب الثقافية" },
-      { id: "C-12", title: "شروط النهضة", category: "الكتب الثقافية" },
-      { id: "C-13", title: "مشكلة الأفكار في العالم الإسلامي", category: "الكتب الثقافية" },
-      { id: "C-14", title: "الذكاء العاطفي", category: "الكتب الثقافية" },
-      { id: "C-15", title: "ابدأ باللماذا", category: "الكتب الثقافية" },
-      { id: "C-16", title: "العمل العميق", category: "الكتب الثقافية" },
-      { id: "C-17", title: "الرجال من المريخ والنساء من الزهرة", category: "الكتب الثقافية" },
-      { id: "C-18", title: "لا بطل يولد", category: "الكتب الثقافية" },
-      { id: "C-19", title: "تاريخ القراءة", category: "الكتب الثقافية" },
-      { id: "C-20", title: "عمان عبر التاريخ (مختارات)", category: "الكتب الثقافية" },
-      { id: "C-21", title: "حديث المساء", category: "الكتب الثقافية" },
+      // 2. تطوير الذات والمال (11 — بعد فصلها عن الكتب الثقافية)
+      { id: "D-01", title: "العادات الذرية", category: "تطوير الذات والمال" },
+      { id: "D-02", title: "فن اللامبالاة", category: "تطوير الذات والمال" },
+      { id: "D-03", title: "الأب الغني والأب الفقير", category: "تطوير الذات والمال" },
+      { id: "D-04", title: "سيكولوجية المال", category: "تطوير الذات والمال" },
+      { id: "D-05", title: "قوة العادات", category: "تطوير الذات والمال" },
+      { id: "D-06", title: "التفكير السريع والبطيء", category: "تطوير الذات والمال" },
+      { id: "D-07", title: "كيف تكسب الأصدقاء وتؤثر في الناس", category: "تطوير الذات والمال" },
+      { id: "D-08", title: "محاط بالحمقى", category: "تطوير الذات والمال" },
+      { id: "D-09", title: "الذكاء العاطفي", category: "تطوير الذات والمال" },
+      { id: "D-10", title: "ابدأ باللماذا", category: "تطوير الذات والمال" },
+      { id: "D-11", title: "العمل العميق", category: "تطوير الذات والمال" },
 
-      // الروايات (21 — بعد نقل "الأمير الصغير" و"الشيخ والبحر" من القصص إلى الروايات القصيرة)
+      // 3. الفكر والتاريخ (5)
+      { id: "H-01", title: "مقدمة ابن خلدون (مختارات)", category: "الفكر والتاريخ" },
+      { id: "H-02", title: "شروط النهضة", category: "الفكر والتاريخ" },
+      { id: "H-03", title: "مشكلة الأفكار في العالم الإسلامي", category: "الفكر والتاريخ" },
+      { id: "H-04", title: "تاريخ القراءة", category: "الفكر والتاريخ" },
+      { id: "H-05", title: "عمان عبر التاريخ (مختارات)", category: "الفكر والتاريخ" },
+
+      // 4. الروايات (22)
       { id: "N-01", title: "أرض زيكولا", category: "الروايات" },
       { id: "N-02", title: "أماريتا", category: "الروايات" },
       { id: "N-03", title: "في قلبي أنثى عبرية", category: "الروايات" },
@@ -949,7 +961,7 @@
       { id: "N-21", title: "الأمير الصغير", category: "الروايات" },
       { id: "N-22", title: "الشيخ والبحر", category: "الروايات" },
 
-      // القصص (13 — مجموعات قصصية وحكايات)
+      // 5. القصص (13)
       { id: "S-01", title: "كليلة ودمنة", category: "القصص" },
       { id: "S-02", title: "النظرات (مختارات قصصية)", category: "القصص" },
       { id: "S-03", title: "العبرات", category: "القصص" },
@@ -962,33 +974,29 @@
       { id: "S-10", title: "النبي", category: "القصص" },
       { id: "S-11", title: "الأجنحة المتكسرة", category: "القصص" },
       { id: "S-12", title: "حكايات من التراث العماني", category: "القصص" },
-      { id: "S-13", title: "مجموعة قصصية قصيرة", category: "القصص" }
+      { id: "S-13", title: "مجموعة قصصية قصيرة", category: "القصص" },
+
+      // 6. كتب عامه (الكتب التي بدون قسم أو غير مصنفة بوضوح)
+      { id: "G-01", title: "عقدك النفسية سجنك الأبدي", category: "" },
+      { id: "G-02", title: "نظرية الفستق", category: "" },
+      { id: "G-03", title: "الرجال من المريخ والنساء من الزهرة", category: "" },
+      { id: "G-04", title: "لا بطل يولد", category: "" },
+      { id: "G-05", title: "حديث المساء", category: "" }
     ];
 
-    const VALID_CATEGORIES = ["الكتب الدينية", "الكتب الثقافية", "الروايات", "القصص"];
+    const VALID_NAMES = CATEGORIES.map(c => c.name);
 
-    // محلل ذكي لضمان عدم وجود أي كتاب بدون قسم أو في غير قسمه
-    function autoClassifyBook(book) {
-      const t = (book.title || "").trim();
-      const c = (book.category || "").trim();
-
-      if (/قرآن|نبي|صحابة|صلاة|عبادات|الرحيق|الداء|الفوائد|لأنك الله|مدارج|صيد الخاطر/.test(t)) {
-        return "الكتب الدينية";
+    // تحليل وتصنيف الكتب: أي كتاب بدون قسم أو بقسم غير موجود يذهب مباشرة إلى "كتب عامه"
+    function analyzeAndAssignCategory(book) {
+      const rawCat = (book.category || "").trim();
+      if (rawCat && VALID_NAMES.includes(rawCat)) {
+        return rawCat;
       }
-      if (/عادات|مال|ذكاء|نهضة|أفكار|تاريخ|ابن خلدون|فستق|عمان|تفكير|عمل عميق|حديث المساء/.test(t)) {
-        return "الكتب الثقافية";
-      }
-      if (/زيكولا|أماريتا|عبرية|يوتوبيا|البؤساء|الجريمة|الخيميائي|1984|غرناطة|عزازيل|الأمير الصغير|الشيخ والبحر|ساق البامبو/.test(t)) {
-        return "الروايات";
-      }
-      if (/كليلة|العبرات|النظرات|حكايات|قصص|ليلة وليلة|ما وراء الطبيعة/.test(t)) {
-        return "القصص";
-      }
-      return VALID_CATEGORIES.includes(c) ? c : "الكتب الثقافية";
+      return "كتب عامه";
     }
 
-    const KEY = "irth_library_pro_v2";
-    let selectedCategory = null; // مخفي افتراضياً حتى يختار الزائر قسماً
+    const KEY = "irth_library_v3_6cats";
+    let selectedCategory = null; // مخفي افتراضياً حتى يتم اختيار قسم أو البحث
     let items = load();
 
     function load() {
@@ -997,13 +1005,13 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length) {
-            return parsed.map(b => ({ ...b, category: autoClassifyBook(b) }));
+            return parsed.map(b => ({ ...b, category: analyzeAndAssignCategory(b) }));
           }
         }
       } catch (e) {}
       return RAW_BOOKS.map(b => ({
         ...b,
-        category: autoClassifyBook(b),
+        category: analyzeAndAssignCategory(b),
         borrowed: false,
         borrower: "",
         phone: ""
@@ -1027,17 +1035,17 @@
 
     function renderCategoryCards() {
       const container = document.getElementById("categoriesGrid");
-      container.innerHTML = VALID_CATEGORIES.map(catName => {
-        const catBooks = items.filter(b => b.category === catName);
+      container.innerHTML = CATEGORIES.map(cat => {
+        const catBooks = items.filter(b => b.category === cat.name);
         const availCount = catBooks.filter(b => !b.borrowed).length;
-        const isActive = selectedCategory === catName;
+        const isActive = selectedCategory === cat.name;
         return `
-          <button type="button" class="cat-card ${isActive ? "active" : ""}" onclick="toggleCategory('${catName}')">
+          <button type="button" class="cat-card ${isActive ? "active" : ""}" onclick="toggleCategory('${cat.name}')">
             <div class="cat-card-top">
-              <span class="cat-name">${catName}</span>
+              <span class="cat-name">${cat.name}</span>
               <span class="cat-count">${catBooks.length} كتاب</span>
             </div>
-            <div class="cat-sub">المتاح حالياً: ${availCount} كتاب</div>
+            <div class="cat-sub">${cat.desc} · متاح: ${availCount}</div>
           </button>
         `;
       }).join("");
@@ -1087,7 +1095,7 @@
 
       const list = items.filter(b => {
         const matchCat = q ? true : b.category === selectedCategory;
-        const matchQ = !q || b.title.toLowerCase().includes(q) || b.id.toLowerCase().includes(q);
+        const matchQ = !q || b.title.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || b.category.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
