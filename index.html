@@ -637,6 +637,7 @@
     <div class="footer-suggestion">
       <button class="btn btn-secondary" onclick="openSuggestionModal()">💡 اقتراح كتاب أو ملاحظة للمكتبة</button>
     </div>
+    <footer style="text-align:center;border-top:1px solid #ded3c6;margin:24px 0 0;padding:18px 8px;color:#63452f;font-size:13px">جميع الحقوق محفوظة لدى فريق الهلال الرياضي الثقافي بالبريمي © <span id="rightsYear">2026</span><div style="font-size:10px;color:#796b5d;margin-top:6px">تطوير أحمد الشامسي</div></footer>
   </div>
 
   <!-- Book Details Modal -->
@@ -975,8 +976,12 @@
       setTimeout(() => t.classList.remove("show"), 3200);
     }
 
+    const pendingRequests = new Map();
     async function sendToSheet(payload) {
       if (!ready) { showToast("الاتصال غير متاح حالياً"); return false; }
+      const key = JSON.stringify(payload);
+      if (!pendingRequests.has(key)) pendingRequests.set(key, crypto.randomUUID());
+      payload.requestId = pendingRequests.get(key);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 30000);
       try {
@@ -987,7 +992,8 @@
           body: JSON.stringify(payload)
         });
         const result = await response.json();
-        if (!response.ok || result.status !== "success") { showToast(result.message || "تعذر التسجيل"); return false; }
+        if (!response.ok || result.status !== "success") { pendingRequests.delete(key); showToast(result.message || "تعذر التسجيل"); return false; }
+        pendingRequests.delete(key);
         mutationVersion++;
         return true;
       } catch (err) {
@@ -1148,6 +1154,7 @@
     }
 
     // Init
+    document.getElementById("rightsYear").textContent = new Date().getFullYear();
     buildNumpads();
     updateStats();
     renderCategories();
