@@ -735,7 +735,7 @@
 
     
     let borrowedMap = Object.create(null);
-    let ready = false, syncing = false, remoteCategories = null;
+    let ready = false, syncing = false, remoteCategories = null, mutationVersion = 0;
     let activeCategory = null;
 
     function getCategories() {
@@ -837,11 +837,11 @@
         return;
       }
 
-      container.innerHTML = `<div class="books-grid">` + filtered.map(b => {
+      container.innerHTML = `<div class="books-grid">` + filtered.map((b,index) => {
         const isBorrowed = !!borrowedMap[b.uid];
         const safeTitle = esc(b.title);
         const coverHtml = b.imageUrl
-          ? `<img src="${esc(url(b.imageUrl))}" alt="${safeTitle}" loading="lazy" data-fallback="${esc(url(b.fallbackImageUrl))}" onerror="handleImgError(this, this.dataset.fallback, this.alt)" />`
+          ? `<img src="${esc(url((b.fallbackImageUrl || b.imageUrl).replace(/([=])w500/g,'$1w240')))}" alt="${safeTitle}" loading="${index<4?'eager':'lazy'}" decoding="async" fetchpriority="${index<4?'high':'auto'}" data-fallback="${esc(url(b.imageUrl))}" onerror="handleImgError(this, this.dataset.fallback, this.alt)" />`
           : `<div class="book-placeholder"><div class="ph-icon">📘</div><div class="ph-title">${esc(b.title)}</div></div>`;
 
         return `
@@ -988,6 +988,7 @@
         });
         const result = await response.json();
         if (!response.ok || result.status !== "success") { showToast(result.message || "تعذر التسجيل"); return false; }
+        mutationVersion++;
         return true;
       } catch (err) {
         showToast("تعذر تأكيد التسجيل. تحقق من السجل قبل إعادة المحاولة.");
@@ -1009,6 +1010,7 @@
       const button = e.target.querySelector("button[type=submit]");
       if (button.disabled) return;
       button.disabled = true;
+      const originalLabel = button.textContent; button.textContent = "جارٍ التسجيل…";
       const success = await sendToSheet({
         action: "استعارة",
         category: b.category,
@@ -1021,7 +1023,7 @@
         notes: notes,
         feedback: notes
       });
-      button.disabled = false;
+      button.disabled = false; button.textContent = originalLabel;
       if (!success) return;
 
       borrowedMap[b.uid] = true;
@@ -1046,6 +1048,7 @@
       const button = e.target.querySelector("button[type=submit]");
       if (button.disabled) return;
       button.disabled = true;
+      const originalLabel = button.textContent; button.textContent = "جارٍ التسجيل…";
       const success = await sendToSheet({
         action: "إرجاع",
         category: b.category,
@@ -1058,7 +1061,7 @@
         notes: notes,
         feedback: notes
       });
-      button.disabled = false;
+      button.disabled = false; button.textContent = originalLabel;
       if (!success) return;
 
       delete borrowedMap[b.uid];
@@ -1075,6 +1078,7 @@
       const button = e.target.querySelector("button[type=submit]");
       if (button.disabled) return;
       button.disabled = true;
+      const originalLabel = button.textContent; button.textContent = "جارٍ التسجيل…";
       const success = await sendToSheet({
         action: "اقتراح",
         category: "اقتراحات",
@@ -1086,7 +1090,7 @@
         notes: notes,
         feedback: notes
       });
-      button.disabled = false;
+      button.disabled = false; button.textContent = originalLabel;
       if (!success) return;
       closeModal("suggestionModal");
       showToast("شكراً لمشاركتك! تم إرسال اقتراحك بنجاح.");
@@ -1115,6 +1119,8 @@
     async function syncLibrary() {
       if (syncing) return;
       syncing = true;
+      const version = mutationVersion;
+      const before = JSON.stringify([BOOKS_DATA,borrowedMap,remoteCategories,ready]);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 20000);
       try {
@@ -1123,6 +1129,7 @@
         if (!res.ok || data.status !== 'success' || !Array.isArray(data.books) || !Array.isArray(data.borrowed)) throw Error('Invalid response');
         const books = data.books.map(b => Object.fromEntries(['uid','code','title','category','description','driveId','imageUrl','fallbackImageUrl'].map(k => [k,String(b[k] ?? '')])));
         if (books.some(b => !b.uid || !b.title) || new Set(books.map(b=>b.uid)).size !== books.length) throw Error('Invalid catalog');
+        if(version !== mutationVersion) return;
         BOOKS_DATA = books;
         borrowedMap = Object.create(null);
         const ids = new Set(books.map(b=>b.uid));
@@ -1133,11 +1140,11 @@
         if (settings.tagline != null) document.querySelector('.hero .tagline').textContent = settings.tagline;
         const poem = document.getElementById('libraryPoem'); poem.textContent = settings.poem || ''; poem.hidden = !settings.poem;
         ready = true;
-        document.getElementById('syncStatus').textContent = 'متصل بسجل المكتبة • تحديث تلقائي';
+        document.getElementById('syncStatus').textContent = '🟢 متصل بسجل المكتبة • آخر تحديث '+new Date().toLocaleTimeString('ar-OM');
       } catch (_) {
         ready = false;
         document.getElementById('syncStatus').textContent = 'تعذر الاتصال بالسجل؛ التصفح متاح والتسجيل متوقف مؤقتاً.';
-      } finally { clearTimeout(timer); syncing = false; updateStats(); renderCategories(); renderBooks(); }
+      } finally { clearTimeout(timer); syncing = false; if(before !== JSON.stringify([BOOKS_DATA,borrowedMap,remoteCategories,ready])) {updateStats(); renderCategories(); renderBooks();} if(version !== mutationVersion) void syncLibrary(); }
     }
 
     // Init
