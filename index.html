@@ -567,7 +567,21 @@
     #aboutDialog p {line-height:1.95;margin:0 0 14px;}
     #aboutDialog .about-motto {border-top:1px solid var(--border);padding-top:14px;text-align:center;font-weight:700;}
     #aboutDialog form {text-align:center;margin-top:16px;}
-  </style>
+  
+.ui-icon{width:1.15em;height:1.15em;flex:none;vertical-align:middle}
+.about-trigger{background:#f1e9db;border:1px solid #b69a6b;border-radius:999px;padding:5px 24px;margin:0 auto 12px;transition:background .15s;}
+.about-trigger::after{display:none}.about-trigger:hover{background:#e8dcc8}
+.hero .tagline,.hero .note,.stat-label{color:#222}
+#syncStatus{margin:0 auto 16px;color:#222;line-height:1.7}#syncStatus.connected::before{content:'';display:inline-block;width:8px;height:8px;background:#198754;border-radius:50%;margin-inline-end:7px}#syncStatus small{display:block;color:#6b6258;font-size:11px}
+.top-actions .btn{flex:1 1 0;max-width:220px;min-width:0;padding-inline:8px}
+.cat-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cat-grid .cat-btn{flex:0 0 calc((100% - 20px)/3);width:calc((100% - 20px)/3);min-width:0;min-height:94px;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;padding:8px 4px;box-shadow:none}
+.cat-grid .cat-name{font-size:clamp(1rem,2.5vw,1.4rem);line-height:1.3;overflow-wrap:anywhere}
+.search-wrap>.ui-icon{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--accent);pointer-events:none}.search-input{padding-right:44px}
+.footer-suggestion{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}.footer-suggestion .btn{font-size:.88rem;padding:8px 14px}
+#donationDialog{width:min(520px,calc(100% - 28px));max-height:88vh;margin:auto;padding:24px;border:1px solid var(--border);border-radius:22px;background:#fffcf7;color:#222;overflow:auto;text-align:center;direction:rtl}#donationDialog::backdrop{background:#30231899}#donationDialog h2{font-family:'Aref Ruqaa','Cairo',serif;color:var(--accent-dark);font-size:1.8rem;margin:8px 0}#donationDialog p{margin:10px 0;line-height:1.9}#donationDialog .donation-choice{width:100%;margin-top:12px}#donationDialog .wa-choice{border:1px solid #218454;color:#218454;background:white}#donationDialog section{padding:12px 4px}#donationDialog section[hidden]{display:none}#donationDialog img{display:block;width:180px;height:180px;margin:12px auto;image-rendering:pixelated}#donationDialog .motto{border-top:1px solid var(--border);padding-top:12px;color:var(--accent-dark)}
+@media(max-width:380px){.cat-grid{gap:6px}.cat-grid .cat-btn{flex-basis:calc((100% - 12px)/3);width:calc((100% - 12px)/3);min-height:94px}.top-actions{gap:6px}.top-actions .btn{font-size:.85rem}}
+</style>
 </head>
 <body>
   <div class="container">
@@ -581,8 +595,8 @@
 
       <p id="syncStatus" role="status" style="font-size:13px">جارٍ الاتصال بسجل المكتبة…</p><p id="libraryPoem" style="white-space:pre-line" hidden></p>
       <div class="top-actions">
-        <button class="btn btn-primary" onclick="openQuickBorrow()">📖 استعارة كتاب</button>
-        <button class="btn btn-secondary" onclick="openReturnModal(null)">↩️ إرجاع كتاب</button>
+        <button class="btn btn-primary" onclick="openQuickBorrow()"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M3 4c4-1 7 0 9 3 2-3 5-4 9-3v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg> استعارة كتاب</button>
+        <button class="btn btn-secondary" onclick="openReturnModal(null)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 0 10"/></svg> إرجاع كتاب</button>
       </div>
 
       <div class="stats-grid">
@@ -604,12 +618,12 @@
 
     <!-- Search & Category Selector -->
     <section class="controls">
-      <div class="search-wrap">
+      <div class="search-wrap"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
         <input
           type="text"
           id="searchInput"
           class="search-input"
-          placeholder="ابحث باسم الكتاب أو الرمز (مثال: و-159 أو ن-44 أو س-151)..."
+          placeholder="ابحث باسم الكتاب أو رمزه"
           oninput="handleSearch()"
         />
       </div>
@@ -621,7 +635,8 @@
 
     <!-- Bottom Suggestion Button -->
     <div class="footer-suggestion">
-      <button class="btn btn-secondary" onclick="openSuggestionModal()">💡 اقتراح كتاب أو ملاحظة للمكتبة</button>
+<button class="btn btn-primary" type="button" onclick="openDonation()"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M3 4c4-1 7 0 9 3 2-3 5-4 9-3v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg> التبرع بكتاب</button>
+      <button class="btn btn-secondary" onclick="openSuggestionModal()"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4z"/></svg> ملاحظة للمكتبة</button>
     </div>
     <footer style="text-align:center;border-top:1px solid #ded3c6;margin:24px 0 0;padding:18px 8px;color:#222;font-size:13px">جميع الحقوق محفوظة لدى فريق الهلال الرياضي الثقافي بالبريمي © <span id="rightsYear">2026</span><div style="font-size:10px;color:#796b5d;margin-top:6px">تطوير أحمد الشامسي</div></footer>
   </div>
@@ -641,7 +656,7 @@
   <div class="modal-overlay" id="borrowModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title">📖 تسجيل استعارة كتاب</h3>
+        <h3 class="modal-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M3 4c4-1 7 0 9 3 2-3 5-4 9-3v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg> تسجيل استعارة كتاب</h3>
         <button class="close-btn" onclick="closeModal('borrowModal')">✕</button>
       </div>
       <form id="borrowForm" onsubmit="submitBorrow(event)">
@@ -672,7 +687,7 @@
   <div class="modal-overlay" id="returnModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title">↩️ تسجيل إرجاع كتاب</h3>
+        <h3 class="modal-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 0 10"/></svg> تسجيل إرجاع كتاب</h3>
         <button class="close-btn" onclick="closeModal('returnModal')">✕</button>
       </div>
       <form id="returnForm" onsubmit="submitReturn(event)">
@@ -699,15 +714,15 @@
   <div class="modal-overlay" id="suggestionModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title">💡 اقتراح كتاب أو ملاحظة</h3>
+        <h3 class="modal-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4z"/></svg> ملاحظة للمكتبة</h3>
         <button class="close-btn" onclick="closeModal('suggestionModal')">✕</button>
       </div>
       <form id="suggestionForm" onsubmit="submitSuggestion(event)">
         <div class="form-group">
-          <label for="suggText">الاقتراح أو الملاحظة</label>
-          <textarea id="suggText" class="form-control" placeholder="اقترح كتاباً تود إضافته لمكتبة إرث مستدام أو اكتب ملاحظتك..." required></textarea>
+          <label for="suggText">الملاحظة</label>
+          <textarea id="suggText" class="form-control" placeholder="شاركنا ملاحظتك لتطوير المكتبة..." required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الاقتراح</button>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الملاحظة</button>
       </form>
     </div>
   </div>
@@ -722,6 +737,7 @@
     <p class="about-motto">إرث مستدام.. لأن لكل كتاب حكاية، ولكل معرفة حياة</p>
     <form method="dialog"><button class="btn btn-secondary" autofocus>إغلاق</button></form>
   </dialog>
+  <dialog id="donationDialog" aria-labelledby="donationTitle"><form method="dialog" style="text-align:left"><button class="close-btn" aria-label="إغلاق">✕</button></form><h2 id="donationTitle">امنح كتابك حياة جديدة</h2><p>كتاب انتهيت من قراءته، قد يكون بداية حكاية لقارئ آخر.</p><p>ساهم في إثراء مكتبة إرث مستدام، وكن جزءاً من رحلة المعرفة الممتدة بين الأجيال.</p><button type="button" class="btn btn-primary donation-choice" aria-expanded="false" aria-controls="directDonation" onclick="donationChoice('directDonation')"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M3 4c4-1 7 0 9 3 2-3 5-4 9-3v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg> التبرع الآن</button><section id="directDonation" hidden><strong>تبرّعك يصنع أثراً</strong><p>يمكنك التبرع مباشرةً من خلال وضع الكتب التي ترغب في التبرع بها في صندوق التبرعات المخصص بمقر مكتبة إرث مستدام، وسيتولى فريق المكتبة فرزها وتصنيفها وإتاحتها للقراء.</p><p>شكراً لعطائك ومساهمتك في استدامة المعرفة.</p></section><button type="button" class="btn donation-choice wa-choice" aria-expanded="false" aria-controls="waDonation" onclick="donationChoice('waDonation')"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4z"/></svg> التواصل عبر واتساب</button><section id="waDonation" hidden><p>لديك كتب ترغب في التبرع بها ولا تستطيع إيصالها إلى المكتبة؟ يسعدنا تواصلك معنا عبر واتساب، وسيتولى فريق المكتبة التنسيق معك والحضور لاستلام الكتب في الموعد والمكان المناسبين لك.</p><img alt="رمز QR للتواصل عبر واتساب المكتبة" width="180" height="180" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAACDUlEQVR4nO2bTYrrMBCEq54FXsrwDpCjyDfL1ayj5AAD1jIgU28h2UlmGHAC/nnQvTBG/hYFTUtdkkxhZcQ/a0nAUEMNNdRQQ7dEWcMBSN/eSPabCzD0HTRIkkYAsQMk3QmgkSTpFd1GgKHvoKmWEK/KYJ9cGa5VtoMAQz9BIx0QLxL7YwQY+nu4HyN+BJBcFtIeAgz9IFteQE3P5AB/pwDg2TsfrtXQikaSZAcg3Foh3Fqxx1Rawj0EGLomSm09lVDsGtRJ0L/uSh2u1dDqt/rZZWnARPJy57Pz2lyAoeuiWKrBSwjFWzXSUKxWxvyQNByu1VA8/K+G+YGgDIQRAHyu3tmydTy6rFuTI/wIBE1OSB0Uu7KgiVsKMPSTvYxW0o1EZCvyIvE61gVtFwGGrohSWwxDBksT6EeouGNkp3jJTifRaujc8aUOQCIAPzkAIOC/QHiAYdhOgKEfoKUnzJBuDtLYqHQZYWxsD/406Ms+YforhiE7wmcgsoxlmwnPglYztUQxXaWsJAF+/mId/PHok99CMcZ+McuP6dCydQ4Uj4qqq9Vyilxry9zxedA5WyOWjqKRBp/r5zA2NhOeGZ3I660tm4WI3WS3aM6LllmvvGWUlO0qwNDf4/vZsYDJCf5OwH+5evC/oQBD30eXs2P2qRVi10hDqpcK9xBg6Jqg/bVgqKGGGmrof4T+A+qqNvqzsQ9fAAAAAElFTkSuQmCC"><p>امسح الرمز بكاميرا هاتفك للتواصل معنا</p><strong dir="ltr">+968 9397 3475</strong></section><p class="motto">بعطائك تستمر المعرفة، ويبقى الأثر.</p></dialog>
   <script>
     // ضع رابط Google Apps Script Web App الخاص بسجل مكتبة إرث مستدام هنا:
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9fWFIMzen5iRy3dtNFhLk7IFZhEnW3ACoC9FmjO6DtnYE-V_TX7fe0IrI6U3vgsJE/exec";
@@ -877,8 +893,8 @@
         </div>
         <div class="detail-desc">${esc(b.description)}</div>
         ${isBorrowed
-          ? `<button class="btn btn-success" style="width:100%" data-uid="${esc(b.uid)}" onclick="closeModal('detailModal'); openReturnModal(this.dataset.uid)">↩️ إرجاع هذا الكتاب</button>`
-          : `<button class="btn btn-primary" style="width:100%" data-uid="${esc(b.uid)}" onclick="closeModal('detailModal'); openBorrowModal(this.dataset.uid)">📖 استعارة هذا الكتاب</button>`
+          ? `<button class="btn btn-success" style="width:100%" data-uid="${esc(b.uid)}" onclick="closeModal('detailModal'); openReturnModal(this.dataset.uid)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 0 10"/></svg> إرجاع هذا الكتاب</button>`
+          : `<button class="btn btn-primary" style="width:100%" data-uid="${esc(b.uid)}" onclick="closeModal('detailModal'); openBorrowModal(this.dataset.uid)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M3 4c4-1 7 0 9 3 2-3 5-4 9-3v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg> استعارة هذا الكتاب</button>`
         }
       `;
       document.getElementById("detailModal").classList.add("open");
@@ -1054,7 +1070,7 @@
       button.disabled = false; button.textContent = originalLabel;
       if (!success) return;
       closeModal("suggestionModal");
-      showToast("شكراً لمشاركتك! تم إرسال اقتراحك بنجاح.");
+      showToast("شكراً لمشاركتك! تم إرسال ملاحظتك بنجاح.");
     }
 
     function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -1084,13 +1100,16 @@
         if (settings.tagline != null) document.querySelector('.hero .tagline').textContent = settings.tagline;
         const poem = document.getElementById('libraryPoem'); if(!data.unchanged){poem.textContent = settings.poem || ''; poem.hidden = !settings.poem;}
         ready = true;
-        document.getElementById('syncStatus').textContent = '🟢 متصل بسجل المكتبة • آخر تحديث '+new Date().toLocaleTimeString('ar-OM');
+        const status=document.getElementById('syncStatus');status.classList.add('connected');status.textContent='متصل بسجل المكتبة';const stamp=document.createElement('small');stamp.textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-OM');status.appendChild(stamp);
       } catch (_) {
         ready = false;
+        document.getElementById('syncStatus').classList.remove('connected');
         document.getElementById('syncStatus').textContent = 'تعذر الاتصال بالسجل؛ التصفح متاح والتسجيل متوقف مؤقتاً.';
       } finally { clearTimeout(timer); syncing = false; if(before !== JSON.stringify([BOOKS_DATA,borrowedMap,remoteCategories,ready])) {updateStats(); renderCategories(); renderBooks();} if(version !== mutationVersion) {lastSync=0; void syncLibrary();} }
     }
 
+    function donationChoice(id){const target=document.getElementById(id),open=target.hidden;for(const key of ['directDonation','waDonation']){const show=key===id&&open;document.getElementById(key).hidden=!show;document.querySelector('[aria-controls="'+key+'"]').setAttribute('aria-expanded',String(show));}}
+    function openDonation(){for(const key of ['directDonation','waDonation']){document.getElementById(key).hidden=true;document.querySelector('[aria-controls="'+key+'"]').setAttribute('aria-expanded','false');}document.getElementById('donationDialog').showModal();}
     // Init
     document.getElementById("rightsYear").textContent = new Date().getFullYear();
 
