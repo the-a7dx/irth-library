@@ -14,8 +14,8 @@
       --surface: rgba(255, 253, 249, 0.78);
       --surface-strong: rgba(255, 253, 249, 0.94);
       --border: rgba(120, 92, 62, 0.16);
-      --text: #2c241d;
-      --muted: #6e5f50;
+      --text: #222222;
+      --muted: #222222;
       --accent: #7c5334;
       --accent-dark: #5b3b23;
       --accent-soft: rgba(124, 83, 52, 0.1);
@@ -494,31 +494,6 @@
       resize: vertical;
     }
 
-    /* iPad Number Pad */
-    .numpad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .numpad button {
-      background: #f5efe6;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .numpad button:active {
-      background: var(--accent);
-      color: #fff;
-    }
-
     /* Details Modal Cover */
     .detail-cover {
       width: 100%;
@@ -577,6 +552,21 @@
       transform: translateX(-50%) translateY(0);
     }
   .library-logo { width: 120px; height: 120px; object-fit: contain; border-radius: 18px; margin: 0 auto 10px; }
+
+    .about-trigger {font-family:'Aref Ruqaa','Cairo',serif;font-size:1.35rem;font-weight:400;color:#222;background:none;border:0;padding:2px 16px 9px;cursor:pointer;margin:0 auto 12px;position:relative;}
+    .about-trigger::after {content:"";display:block;width:32px;height:2px;background:#b69a6b;margin:4px auto 0;transition:width .15s ease;}
+    .about-trigger:hover::after,.about-trigger:focus-visible::after {width:55px;}
+    .cat-btn {color:#222;} .cat-btn .cat-name {font-family:'Aref Ruqaa','Cairo',serif;font-weight:400;font-size:1.2rem;} .cat-btn .cat-count {color:#222;}
+    .cat-btn.active .cat-count,.cat-btn:hover .cat-count {color:#fff;}
+    .modal-title,.form-group label,.book-title,.btn-secondary {color:#222;}
+    #booksContainer[hidden] {display:none;} #aboutDialog h2 {font-family:'Aref Ruqaa','Cairo',serif;}
+
+    #aboutDialog {box-sizing:border-box;width:min(680px,calc(100% - 28px));max-height:85vh;margin:auto;padding:clamp(18px,4vw,32px);border:1px solid var(--border);border-radius:22px;background:#fffcf7;color:#222;font-family:inherit;direction:rtl;overflow:auto;box-shadow:0 16px 60px #0003;}
+    #aboutDialog::backdrop {background:#30231899;}
+    #aboutDialog h2 {font-size:1.35rem;margin:0 0 18px;text-align:center;}
+    #aboutDialog p {line-height:1.95;margin:0 0 14px;}
+    #aboutDialog .about-motto {border-top:1px solid var(--border);padding-top:14px;text-align:center;font-weight:700;}
+    #aboutDialog form {text-align:center;margin-top:16px;}
   </style>
 </head>
 <body>
@@ -586,6 +576,7 @@
       <img class="library-logo" src="logo.jpg" alt="شعار مكتبة إرث مستدام" width="120" height="120" onerror="this.hidden=true" />
       <h1>مكتبة إرث مستدام</h1>
       <p class="tagline">المعرفة إرث.. والقراءة حياة</p>
+      <button type="button" class="about-trigger" onclick="document.getElementById('aboutDialog').showModal()">حكاية إرث</button>
       <p class="note">تصفّح الأقسام لاكتشاف الكتب المتاحة، استعر كتابك المفضل بكل سهولة، وأعده بعد القراءة ليصل إلى قارئ آخر.</p>
 
       <p id="syncStatus" role="status" style="font-size:13px">جارٍ الاتصال بسجل المكتبة…</p><p id="libraryPoem" style="white-space:pre-line" hidden></p>
@@ -626,18 +617,13 @@
     </section>
 
     <!-- Books Section -->
-    <main id="booksContainer">
-      <div class="prompt-box">
-        <h2>اختر قسماً لعرض الكتب</h2>
-        <p>اضغط على أحد الأقسام أعلاه أو استخدم شريط البحث للوصول السريع لأي كتاب بالاسم أو الرمز.</p>
-      </div>
-    </main>
+    <main id="booksContainer" hidden></main>
 
     <!-- Bottom Suggestion Button -->
     <div class="footer-suggestion">
       <button class="btn btn-secondary" onclick="openSuggestionModal()">💡 اقتراح كتاب أو ملاحظة للمكتبة</button>
     </div>
-    <footer style="text-align:center;border-top:1px solid #ded3c6;margin:24px 0 0;padding:18px 8px;color:#63452f;font-size:13px">جميع الحقوق محفوظة لدى فريق الهلال الرياضي الثقافي بالبريمي © <span id="rightsYear">2026</span><div style="font-size:10px;color:#796b5d;margin-top:6px">تطوير أحمد الشامسي</div></footer>
+    <footer style="text-align:center;border-top:1px solid #ded3c6;margin:24px 0 0;padding:18px 8px;color:#222;font-size:13px">جميع الحقوق محفوظة لدى فريق الهلال الرياضي الثقافي بالبريمي © <span id="rightsYear">2026</span><div style="font-size:10px;color:#796b5d;margin-top:6px">تطوير أحمد الشامسي</div></footer>
   </div>
 
   <!-- Book Details Modal -->
@@ -660,8 +646,10 @@
       </div>
       <form id="borrowForm" onsubmit="submitBorrow(event)">
         <div class="form-group">
-          <label for="borrowBookSelect">الكتاب (الرمز والاسم)</label>
-          <select id="borrowBookSelect" class="form-control" required></select>
+          <label for="borrowBookSearch">ابحث عن الكتاب المطلوب استعارته (الاسم أو الرمز)</label>
+          <input type="search" id="borrowBookSearch" class="form-control" placeholder="اكتب اسم الكتاب أو رمزه..." autocomplete="off" required oninput="searchBorrowBooks()" aria-controls="borrowBookResults" />
+          <input type="hidden" id="borrowBookSelect" />
+          <div id="borrowBookResults" aria-live="polite" style="max-height:200px;overflow-y:auto;margin-top:8px;display:grid;gap:6px"></div>
         </div>
         <div class="form-group">
           <label for="borrowName">الاسم الكامل</label>
@@ -669,8 +657,7 @@
         </div>
         <div class="form-group">
           <label for="borrowPhone">رقم الهاتف</label>
-          <input type="tel" id="borrowPhone" class="form-control" placeholder="أدخل رقم الهاتف" inputmode="numeric" required />
-          <div class="numpad" data-target="borrowPhone"></div>
+          <input type="tel" id="borrowPhone" class="form-control" placeholder="أدخل رقم الهاتف" inputmode="numeric" autocomplete="tel-national" maxlength="8" pattern="[0-9٠-٩۰-۹]{8}" title="أدخل ثمانية أرقام" dir="ltr" required />
         </div>
         <div class="form-group">
           <label for="borrowNotes">ملاحظات (اختياري)</label>
@@ -697,8 +684,7 @@
         </div>
         <div class="form-group">
           <label for="returnPhone">رقم الهاتف</label>
-          <input type="tel" id="returnPhone" class="form-control" placeholder="أدخل رقم الهاتف المستخدم عند الاستعارة" inputmode="numeric" required />
-          <div class="numpad" data-target="returnPhone"></div>
+          <input type="tel" id="returnPhone" class="form-control" placeholder="أدخل رقم الهاتف المستخدم عند الاستعارة" inputmode="numeric" autocomplete="tel-national" maxlength="8" pattern="[0-9٠-٩۰-۹]{8}" title="أدخل ثمانية أرقام" dir="ltr" required />
         </div>
         <div class="form-group">
           <label for="returnNotes">رأيك في الكتاب / فيدباك (اختياري)</label>
@@ -728,6 +714,14 @@
 
   <div class="toast" id="toast"></div>
 
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">نبذة عن مكتبة إرث مستدام</h2>
+    <p>مكتبة «إرث مستدام» مبادرة ثقافية مجتمعية مملوكة لفريق الهلال الرياضي الثقافي بالبريمي، انطلقت فكرتها في أغسطس 2026، عقب مشاركة الفريق في النسخة الأولى من برنامج «تعزيز» الذي نظمته وزارة الثقافة والرياضة والشباب.</p>
+    <p>تهدف المكتبة إلى إحياء قيمة الكتاب، وحفظ المعرفة، ونشر ثقافة القراءة، من خلال جمع الكتب وإعادة تنظيمها وتصنيفها وأرشفتها، وإتاحتها للمجتمع عبر المكتبة الواقعية والمنصة الإلكترونية، لتكون مساحة معرفية مفتوحة تتيح للجميع تبادل المعرفة والاستفادة منها.</p>
+    <p>وتنطلق رؤيتها من إيمان راسخ بأن الكتاب لا تنتهي قيمته بانتهاء قراءته، بل تتجدد قيمته كلما انتقل إلى قارئ جديد، لتبقى المعرفة حاضرة ويظل أثرها ممتداً بين الأجيال.</p>
+    <p class="about-motto">إرث مستدام.. لأن لكل كتاب حكاية، ولكل معرفة حياة</p>
+    <form method="dialog"><button class="btn btn-secondary" autofocus>إغلاق</button></form>
+  </dialog>
   <script>
     // ضع رابط Google Apps Script Web App الخاص بسجل مكتبة إرث مستدام هنا:
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9fWFIMzen5iRy3dtNFhLk7IFZhEnW3ACoC9FmjO6DtnYE-V_TX7fe0IrI6U3vgsJE/exec";
@@ -738,6 +732,7 @@
     let borrowedMap = Object.create(null);
     let ready = false, syncing = false, remoteCategories = null, mutationVersion = 0;
     let activeCategory = null;
+    let lastSync=0, catalogVersion="";
 
     function getCategories() {
       const order = remoteCategories || ["الكتب الثقافية", "الكتب الدينية", "القصص والروايات", "كتب التاريخ", "الكتب الحديثة"];
@@ -804,15 +799,8 @@
       const container = document.getElementById("booksContainer");
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
 
-      if (!activeCategory && !q) {
-        container.innerHTML = `
-          <div class="prompt-box">
-            <h2>اختر قسماً لعرض الكتب</h2>
-            <p>اضغط على أحد الأقسام أعلاه أو استخدم شريط البحث للوصول السريع لأي كتاب بالاسم أو الرمز.</p>
-          </div>
-        `;
-        return;
-      }
+      if (!activeCategory && !q) { container.hidden=true; container.replaceChildren(); return; }
+      container.hidden=false;
 
       const filtered = BOOKS_DATA.filter(b => {
         if (q) {
@@ -896,69 +884,36 @@
       document.getElementById("detailModal").classList.add("open");
     }
 
-    function populateSelect(selectId, onlyBorrowed, preselectUid) {
-      const sel = document.getElementById(selectId);
-      const list = BOOKS_DATA.filter(b => onlyBorrowed ? !!borrowedMap[b.uid] : !borrowedMap[b.uid]);
-      const finalList = list;
-      if (!list.length) { sel.innerHTML = '<option value="">لا توجد كتب مطابقة</option>'; return; }
-      sel.innerHTML = finalList.map(b =>
-        `<option value="${esc(b.uid)}" ${b.uid === preselectUid ? 'selected' : ''}>[${esc(b.code)}] ${esc(b.title)}</option>`
-      ).join("");
-    }
-
-    function openQuickBorrow() {
-      openBorrowModal(null);
-    }
-
-    function openBorrowModal(uid) {
-      if (!ready) { showToast("انتظر الاتصال بسجل المكتبة"); syncLibrary(); return; }
-      populateSelect("borrowBookSelect", false, uid);
-      document.getElementById("borrowForm").reset();
-      if (uid) document.getElementById("borrowBookSelect").value = uid;
-      document.getElementById("borrowModal").classList.add("open");
-    }
-
+    function openQuickBorrow() { openBorrowModal(null); }
+    function openBorrowModal(uid) { openLoanModal('borrow',uid); }
     function returnSearchKey(value) {
       return String(value || '').toLowerCase().normalize('NFKC').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[\s_\-–—]/g,'');
     }
-    function chooseReturnBook(uid) {
-      const b = BOOKS_DATA.find(x => x.uid === uid && borrowedMap[x.uid]);
-      if (!b) return;
-      document.getElementById('returnBookSelect').value = b.uid;
-      const input = document.getElementById('returnBookSearch');
-      input.value = `[${b.code}] ${b.title}`;
-      input.setCustomValidity('');
-      document.getElementById('returnBookResults').textContent = '✓ تم اختيار الكتاب';
+    function chooseLoanBook(kind,uid) {
+      const b=BOOKS_DATA.find(x=>x.uid===uid && !!borrowedMap[x.uid]===(kind==='return'));
+      if(!b)return;
+      document.getElementById(kind+'BookSelect').value=b.uid;
+      const input=document.getElementById(kind+'BookSearch');
+      input.value=`[${b.code}] ${b.title}`; input.setCustomValidity('');
+      document.getElementById(kind+'BookResults').textContent='تم اختيار الكتاب';
     }
-    function searchReturnBooks() {
-      const input = document.getElementById('returnBookSearch');
-      const results = document.getElementById('returnBookResults');
-      document.getElementById('returnBookSelect').value = '';
-      input.setCustomValidity('اختر الكتاب من نتائج البحث');
-      results.replaceChildren();
-      const available = BOOKS_DATA.filter(b => borrowedMap[b.uid]);
-      const q = returnSearchKey(input.value);
-      if (!q) { results.textContent = available.length ? 'اكتب الاسم أو الرمز لعرض النتائج' : 'لا توجد كتب مستعارة حالياً'; return; }
-      const matches = available.filter(b => returnSearchKey(b.title).includes(q) || returnSearchKey(b.code).includes(q) || returnSearchKey(b.code+' '+b.title).includes(q));
-      if (!matches.length) { results.textContent = 'لا توجد كتب مستعارة مطابقة'; return; }
-      matches.slice(0,15).forEach(b => {
-        const button = document.createElement('button');
-        button.type = 'button'; button.className = 'form-control';
-        button.style.cssText = 'text-align:right;cursor:pointer;white-space:normal';
-        button.textContent = `[${b.code}] ${b.title}`;
-        button.onclick = () => chooseReturnBook(b.uid);
-        results.appendChild(button);
-      });
-      if (matches.length > 15) { const hint = document.createElement('small'); hint.textContent = 'اكتب المزيد لتضييق النتائج'; results.appendChild(hint); }
+    function searchLoanBooks(kind) {
+      const input=document.getElementById(kind+'BookSearch'), results=document.getElementById(kind+'BookResults');
+      document.getElementById(kind+'BookSelect').value=''; input.setCustomValidity('اختر الكتاب من نتائج البحث'); results.replaceChildren();
+      const q=returnSearchKey(input.value); if(!q)return;
+      const matches=BOOKS_DATA.filter(b=>!!borrowedMap[b.uid]===(kind==='return') && [b.title,b.code,b.code+' '+b.title].some(v=>returnSearchKey(v).includes(q)));
+      if(!matches.length){results.textContent='لا توجد كتب مطابقة';return;}
+      matches.slice(0,15).forEach(b=>{const button=document.createElement('button');button.type='button';button.className='form-control';button.style.cssText='text-align:right;cursor:pointer;white-space:normal';button.textContent=`[${b.code}] ${b.title}`;button.onclick=()=>chooseLoanBook(kind,b.uid);results.appendChild(button);});
+      if(matches.length>15){const hint=document.createElement('small');hint.textContent='اكتب المزيد لتضييق النتائج';results.appendChild(hint);}
     }
-    function openReturnModal(uid) {
-      if (!ready) { showToast("انتظر الاتصال بسجل المكتبة"); syncLibrary(); return; }
-      document.getElementById("returnForm").reset();
-      searchReturnBooks();
-      if (uid) chooseReturnBook(uid);
-      document.getElementById("returnModal").classList.add("open");
+    function searchBorrowBooks(){searchLoanBooks('borrow');}
+    function searchReturnBooks(){searchLoanBooks('return');}
+    function openReturnModal(uid){openLoanModal('return',uid);}
+    function openLoanModal(kind,uid){
+      if(!ready){showToast('انتظر الاتصال بسجل المكتبة');syncLibrary();return;}
+      document.getElementById(kind+'Form').reset();searchLoanBooks(kind);if(uid)chooseLoanBook(kind,uid);document.getElementById(kind+'Modal').classList.add('open');
     }
-
+    function normalizePhone(v){return v.trim().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)));}
     function openSuggestionModal() {
       if (!ready) { showToast("انتظر الاتصال بسجل المكتبة"); syncLibrary(); return; }
       document.getElementById("suggestionForm").reset();
@@ -1005,11 +960,12 @@
     async function submitBorrow(e) {
       e.preventDefault();
       const uid = document.getElementById("borrowBookSelect").value;
-      const b = BOOKS_DATA.find(x => x.uid === uid);
-      if (!b) return;
+      const b = BOOKS_DATA.find(x => x.uid === uid && !borrowedMap[x.uid]);
+      if (!b) {showToast("اختر كتاباً متاحاً");searchBorrowBooks();return;}
 
       const fullName = document.getElementById("borrowName").value.trim();
-      const phone = document.getElementById("borrowPhone").value.trim();
+      const phone = normalizePhone(document.getElementById("borrowPhone").value);
+      if (!/^[0-9]{8}$/.test(phone)) {showToast("أدخل رقم هاتف من 8 أرقام");return;}
       const notes = document.getElementById("borrowNotes").value.trim();
 
 
@@ -1033,7 +989,6 @@
       if (!success) return;
 
       borrowedMap[b.uid] = true;
-      void syncLibrary();
       closeModal("borrowModal");
       updateStats();
       renderBooks();
@@ -1046,7 +1001,8 @@
       const b = BOOKS_DATA.find(x => x.uid === uid && borrowedMap[x.uid]);
       if (!b) { showToast("اختر كتاباً مستعاراً من نتائج البحث"); searchReturnBooks(); return; }
 
-      const phone = document.getElementById("returnPhone").value.trim();
+      const phone = normalizePhone(document.getElementById("returnPhone").value);
+      if (!/^[0-9]{8}$/.test(phone)) {showToast("أدخل رقم هاتف من 8 أرقام");return;}
       const notes = document.getElementById("returnNotes").value.trim();
 
 
@@ -1071,7 +1027,6 @@
       if (!success) return;
 
       delete borrowedMap[b.uid];
-      void syncLibrary();
       closeModal("returnModal");
       updateStats();
       renderBooks();
@@ -1102,64 +1057,47 @@
       showToast("شكراً لمشاركتك! تم إرسال اقتراحك بنجاح.");
     }
 
-    function buildNumpads() {
-      const keys = ["1","2","3","4","5","6","7","8","9","مسح","0","⌫"];
-      document.querySelectorAll(".numpad").forEach(pad => {
-        const targetId = pad.dataset.target;
-        pad.innerHTML = keys.map(k => `<button type="button">${k}</button>`).join("");
-        pad.querySelectorAll("button").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const input = document.getElementById(targetId);
-            const val = btn.textContent;
-            if (val === "مسح") input.value = "";
-            else if (val === "⌫") input.value = input.value.slice(0, -1);
-            else input.value += val;
-          });
-        });
-      });
-    }
-
-
     function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     function url(v) { try { const u = new URL(v); return u.protocol === 'https:' ? u.href : ''; } catch (_) { return ''; } }
     async function syncLibrary() {
-      if (syncing) return;
+      if (syncing || (ready && Date.now()-lastSync<45000)) return;
       syncing = true;
       const version = mutationVersion;
       const before = JSON.stringify([BOOKS_DATA,borrowedMap,remoteCategories,ready]);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 20000);
       try {
-        const res = await fetch(APPS_SCRIPT_URL + '?t=' + Date.now(), {cache:'no-store', signal:controller.signal});
+        const res = await fetch(APPS_SCRIPT_URL + '?t=' + Date.now() + '&catalogVersion=' + encodeURIComponent(catalogVersion), {cache:'no-store', signal:controller.signal});
         const data = await res.json();
-        if (!res.ok || data.status !== 'success' || !Array.isArray(data.books) || !Array.isArray(data.borrowed)) throw Error('Invalid response');
-        const books = data.books.map(b => Object.fromEntries(['uid','code','title','category','description','driveId','imageUrl','fallbackImageUrl'].map(k => [k,String(b[k] ?? '')])));
+        if (!res.ok || data.status !== 'success' || (!Array.isArray(data.books) && !(data.unchanged && catalogVersion)) || !Array.isArray(data.borrowed)) throw Error('Invalid response');
+        const books = data.unchanged ? BOOKS_DATA : data.books.map(b => Object.fromEntries(['uid','code','title','category','description','driveId','imageUrl','fallbackImageUrl'].map(k => [k,String(b[k] ?? '')])));
         if (books.some(b => !b.uid || !b.title) || new Set(books.map(b=>b.uid)).size !== books.length) throw Error('Invalid catalog');
         if(version !== mutationVersion) return;
         BOOKS_DATA = books;
+        catalogVersion = data.catalogVersion || ""; lastSync=Date.now();
         borrowedMap = Object.create(null);
         const ids = new Set(books.map(b=>b.uid));
         data.borrowed.forEach(id => { if(ids.has(id)) borrowedMap[id] = true; });
-        remoteCategories = Array.isArray(data.categories) ? data.categories.map(String) : null;
+        if (!data.unchanged) remoteCategories = Array.isArray(data.categories) ? data.categories.map(String) : null;
         const settings = data.settings || {};
         if (settings.name) { document.querySelector('.hero h1').textContent = settings.name; document.title = settings.name; }
         if (settings.tagline != null) document.querySelector('.hero .tagline').textContent = settings.tagline;
-        const poem = document.getElementById('libraryPoem'); poem.textContent = settings.poem || ''; poem.hidden = !settings.poem;
+        const poem = document.getElementById('libraryPoem'); if(!data.unchanged){poem.textContent = settings.poem || ''; poem.hidden = !settings.poem;}
         ready = true;
         document.getElementById('syncStatus').textContent = '🟢 متصل بسجل المكتبة • آخر تحديث '+new Date().toLocaleTimeString('ar-OM');
       } catch (_) {
         ready = false;
         document.getElementById('syncStatus').textContent = 'تعذر الاتصال بالسجل؛ التصفح متاح والتسجيل متوقف مؤقتاً.';
-      } finally { clearTimeout(timer); syncing = false; if(before !== JSON.stringify([BOOKS_DATA,borrowedMap,remoteCategories,ready])) {updateStats(); renderCategories(); renderBooks();} if(version !== mutationVersion) void syncLibrary(); }
+      } finally { clearTimeout(timer); syncing = false; if(before !== JSON.stringify([BOOKS_DATA,borrowedMap,remoteCategories,ready])) {updateStats(); renderCategories(); renderBooks();} if(version !== mutationVersion) {lastSync=0; void syncLibrary();} }
     }
 
     // Init
     document.getElementById("rightsYear").textContent = new Date().getFullYear();
-    buildNumpads();
+
     updateStats();
     renderCategories();
     syncLibrary();
-    setInterval(syncLibrary, 60000);
+    setInterval(()=>{if(!document.hidden)syncLibrary();}, 60000);
     window.addEventListener("focus", syncLibrary);
   </script>
 </body>
